@@ -39,10 +39,9 @@ def readmes():
             sequence.append(f"{i}. {action}\n\n   [![Assembly step {i}](assembly/cards/step_{i:02d}.png)](assembly/cards/step_{i:02d}.png)")
         fit = ""
         if n:
-            other = ROOT/"parts"/plate(n,"plug")
-            fit = (f"Use one [plug plate]({relative(folder,other)}/) and this socket plate. "
-                   f"The ribbon web is 1 mm thick. The bottom feet add 4.75 mm and the top perimeter rim rises 1.6 mm. The edge diamond funnels ribbon from a 5 mm mouth into the 1.5 mm slit. "
-                   f"The four 6.5 mm bores sit on 30 mm centres. Remove the drive from the mating faces and align the feet with the top rim. "
+            fit = (f"Print the [paired STL](3dpr.stl) once. The plug is on the left and the socket is on the right. "
+                   f"The 1 mm ribbon web carries 4.75 mm plug feet or a socket with a 4.65 mm mating profile. The 5 mm diamond mouth leads into a 1.5 mm slit through the socket lip. "
+                   f"The central 45 mm square is free of grid ribs. Four 6.5 mm bores on 30 mm centres surround the 17 mm shaft hole. Each plate takes four M3 core screws through its outward face. The socket has local screw lands and the plug heads sit 2.5 mm below the foot tips. Lift the drive off the mating faces before stacking. "
                    f"[Fit trials and measured checks](../../design_stages/{n}x{n}/)")
         index[folder.name] = (fit+"\n\n"+hardware+"\n\n"
             +f"[Offline page viewer]({guide}.html) · [Printable booklet]({guide}.pdf)\n\n"+"\n\n".join(sequence))
@@ -106,7 +105,7 @@ AI-generated CAD images and instructions. Errors possible. Physical fit has yet 
 
 ## Print and fit
 
-[Download the named Bambu Studio plates](output/project_summary/) or [print a small interface trial](design_stages/). Each build plate contains a complete reel and one drive. The core length is the distance between the two ribbon faces. Allow winding clearance when choosing a core for ribbon of exactly that width. On the Gridfinity versions a 1 mm backing carries the feet or shallow perimeter rim. Remove the drive from the mating faces before stacking.
+[Download the named Bambu Studio plates](output/project_summary/) or [print a small interface trial](design_stages/). Each build plate contains a complete reel and one drive. The core length is the distance between the two ribbon faces. Allow winding clearance when choosing a core for ribbon of exactly that width. Each Gridfinity size has one paired STL and one OpenSCAD file. The plug and socket print side by side on their 1 mm ribbon webs. The diamond ribbon entry cuts through the socket lip, and the grid ribs stop at the central 45 mm square. Remove the drive from the mating faces before stacking.
 
 """
     write_generated(ROOT/"README.md",title+f"[Browse printable parts]({relative(ROOT,discovery)}/) · [Regenerate the files](CAD_BUILDING.md#ribbon-reel-release)\n\n## Assembly\n\nEach guide illustrates the 25 mm core and covers all four winding widths.\n\n| Reel | Version | Footprint | Assembly viewer | Booklet |\n| --- | --- | --- | --- | --- |\n"+"\n".join(rows))

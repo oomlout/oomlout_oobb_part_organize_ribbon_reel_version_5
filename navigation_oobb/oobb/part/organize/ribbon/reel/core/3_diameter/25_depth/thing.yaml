@@ -42,9 +42,9 @@ kwargs:
   filter: ''
   modes:
   - 3dpr
-  navigation: true
+  navigation: false
   oomp_mode: project
-  oomp_run: true
+  oomp_run: false
   overwrite: true
   taxonomy_1: oobb
   taxonomy_2: part
@@ -54,7 +54,7 @@ kwargs:
   taxonomy_6: core
   taxonomy_7: 3_diameter
   taxonomy_8: 25_depth
-  typ: all
+  typ: fast
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
@@ -140,7 +140,7 @@ oomlout_ai_roboclick_1:
     file_output: label_oomp.svg
     file_template: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
     search_and_replace: []
-  file_test: label_oomp.pdf
+  file_test: label_oomp.svg
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 project_name: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5
@@ -719,6 +719,280 @@ thing:
     - 0
     type: rotation
     typetype: positive
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id015
+      - -15
+      - -15
+      - -0.10000000000000009
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id015
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id015
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id016
+      - -15
+      - -15
+      - 22.8
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id016
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id016
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id017
+      - -15
+      - 15
+      - -0.10000000000000009
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id017
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id017
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id018
+      - -15
+      - 15
+      - 22.8
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id018
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id018
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id019
+      - 15
+      - -15
+      - -0.10000000000000009
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id019
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id019
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id020
+      - 15
+      - -15
+      - 22.8
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id020
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id020
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id021
+      - 15
+      - 15
+      - -0.10000000000000009
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id021
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id021
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 2.3
+      h: 2.3
+      inclusion: laser
+      pos: &id022
+      - 15
+      - 15
+      - 22.8
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 3dpr
+      pos: *id022
+      r: 3.25
+      shape: cylinder
+      type: negative
+    - depth: 2.3
+      h: 2.3
+      inclusion: 'true'
+      pos: *id022
+      r: 3.25
+      radius: 3.25
+      shape: cylinder
+      type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id023
+      - 15
+      - 7.5
+      - -0.09999999999999998
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id023
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id023
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id024
+      - 15
+      - 7.5
+      - 24.3
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id024
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id024
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
   - - objects:
       - clearance: ''
         depth: 3
@@ -1397,6 +1671,72 @@ thing:
       r: 1.5
       shape: cylinder
       type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id025
+      - -7.5
+      - 15
+      - -0.09999999999999998
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id025
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id025
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id026
+      - -7.5
+      - 15
+      - 24.3
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id026
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id026
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
   - - objects:
       - clearance: ''
         depth: 3
@@ -2075,6 +2415,72 @@ thing:
       r: 1.5
       shape: cylinder
       type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id027
+      - -15
+      - -7.5
+      - -0.09999999999999998
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id027
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id027
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id028
+      - -15
+      - -7.5
+      - 24.3
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id028
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id028
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
   - - objects:
       - clearance: ''
         depth: 3
@@ -2751,6 +3157,72 @@ thing:
       - -7.5
       - -0.1
       r: 1.5
+      shape: cylinder
+      type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id029
+      - 7.5
+      - -15
+      - -0.09999999999999998
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id029
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id029
+      r1: 2.3
+      r2: 1.75
+      radius_1: 2.3
+      radius_2: 1.75
+      shape: cylinder
+      type: negative
+  - - depth: 0.8
+      h: 0.8
+      inclusion: laser
+      pos: &id030
+      - 7.5
+      - -15
+      - 24.3
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 3dpr
+      pos: *id030
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
+      shape: cylinder
+      type: negative
+    - depth: 0.8
+      h: 0.8
+      inclusion: 'true'
+      pos: *id030
+      r1: 1.75
+      r2: 2.3
+      radius_1: 1.75
+      radius_2: 2.3
       shape: cylinder
       type: negative
   - - objects:
@@ -3432,6 +3904,98 @@ thing:
       shape: cylinder
       type: negative
   components_objects:
+  - depth: 2.3
+    pos:
+    - -15
+    - -15
+    - -0.1
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - -15
+    - -15
+    - 22.8
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - -15
+    - 15
+    - -0.1
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - -15
+    - 15
+    - 22.8
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - 15
+    - -15
+    - -0.1
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - 15
+    - -15
+    - 22.8
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - 15
+    - 15
+    - -0.1
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 2.3
+    pos:
+    - 15
+    - 15
+    - 22.8
+    radius: 3.25
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 0.8
+    pos:
+    - 15
+    - 7.5
+    - -0.1
+    radius_1: 2.3
+    radius_2: 1.75
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 0.8
+    pos:
+    - 15
+    - 7.5
+    - 24.3
+    radius_1: 1.75
+    radius_2: 2.3
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
   - clearance: ''
     depth: 3
     hole: false
@@ -3668,6 +4232,26 @@ thing:
     radius_name: m3
     shape: oobb_hole
     type: negative
+  - depth: 0.8
+    pos:
+    - -7.5
+    - 15
+    - -0.1
+    radius_1: 2.3
+    radius_2: 1.75
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 0.8
+    pos:
+    - -7.5
+    - 15
+    - 24.3
+    radius_1: 1.75
+    radius_2: 2.3
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
   - clearance: ''
     depth: 3
     hole: false
@@ -3904,6 +4488,26 @@ thing:
     radius_name: m3
     shape: oobb_hole
     type: negative
+  - depth: 0.8
+    pos:
+    - -15
+    - -7.5
+    - -0.1
+    radius_1: 2.3
+    radius_2: 1.75
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 0.8
+    pos:
+    - -15
+    - -7.5
+    - 24.3
+    radius_1: 1.75
+    radius_2: 2.3
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
   - clearance: ''
     depth: 3
     hole: false
@@ -4140,6 +4744,26 @@ thing:
     radius_name: m3
     shape: oobb_hole
     type: negative
+  - depth: 0.8
+    pos:
+    - 7.5
+    - -15
+    - -0.1
+    radius_1: 2.3
+    radius_2: 1.75
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
+  - depth: 0.8
+    pos:
+    - 7.5
+    - -15
+    - 24.3
+    radius_1: 1.75
+    radius_2: 2.3
+    shape: oobb_cylinder
+    type: negative
+    zz: bottom
   - clearance: ''
     depth: 3
     hole: false
@@ -4377,6 +5001,16 @@ thing:
     shape: oobb_hole
     type: negative
   components_string:
+  - oobb_cylinder_shape_negative_type_2.3_depth_-15_-15_-0.1_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_-15_-15_22.8_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_-15_15_-0.1_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_-15_15_22.8_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_15_-15_-0.1_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_15_-15_22.8_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_15_15_-0.1_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_2.3_depth_15_15_22.8_pos_bottom_zz_3.25_radius
+  - oobb_cylinder_shape_negative_type_0.8_depth_15_7.5_-0.1_pos_bottom_zz_2.3_radius_1_1.75_radius_2
+  - oobb_cylinder_shape_negative_type_0.8_depth_15_7.5_24.3_pos_bottom_zz_1.75_radius_1_2.3_radius_2
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_15_7.5_5.5_pos_0_0_56.56505117707799_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_15_7.5_5.5_pos_0_0_56.56505117707799_rot_0_-3.0181799479017264_20_-3.0181799479017264_20_3.0181799479017264_0_3.0181799479017264_points_3_height
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_15_7.5_16.5_pos_0_0_56.56505117707799_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
@@ -4390,6 +5024,8 @@ thing:
   - oobb_nut_shape_negative_type_m3_radius_name_2.5_depth_15_7.5_17.0_pos_0_0_56.56505117707799_rot_laser_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_15_7.5_17.0_pos_0_0_56.56505117707799_rot_0_-2.7683316189099156_20_-2.7683316189099156_20_2.7683316189099156_0_2.7683316189099156_points_2.5_height
   - oobb_hole_shape_negative_type_m3_radius_name_25.2_depth_15_7.5_-0.1_pos
+  - oobb_cylinder_shape_negative_type_0.8_depth_-7.5_15_-0.1_pos_bottom_zz_2.3_radius_1_1.75_radius_2
+  - oobb_cylinder_shape_negative_type_0.8_depth_-7.5_15_24.3_pos_bottom_zz_1.75_radius_1_2.3_radius_2
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-7.5_15_5.5_pos_0_0_146.56505117707798_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_-7.5_15_5.5_pos_0_0_146.56505117707798_rot_0_-3.0181799479017264_20_-3.0181799479017264_20_3.0181799479017264_0_3.0181799479017264_points_3_height
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-7.5_15_16.5_pos_0_0_146.56505117707798_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
@@ -4403,6 +5039,8 @@ thing:
   - oobb_nut_shape_negative_type_m3_radius_name_2.5_depth_-7.5_15_17.0_pos_0_0_146.56505117707798_rot_laser_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_-7.5_15_17.0_pos_0_0_146.56505117707798_rot_0_-2.7683316189099156_20_-2.7683316189099156_20_2.7683316189099156_0_2.7683316189099156_points_2.5_height
   - oobb_hole_shape_negative_type_m3_radius_name_25.2_depth_-7.5_15_-0.1_pos
+  - oobb_cylinder_shape_negative_type_0.8_depth_-15_-7.5_-0.1_pos_bottom_zz_2.3_radius_1_1.75_radius_2
+  - oobb_cylinder_shape_negative_type_0.8_depth_-15_-7.5_24.3_pos_bottom_zz_1.75_radius_1_2.3_radius_2
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-15_-7.5_5.5_pos_0_0_-123.434948822922_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_-15_-7.5_5.5_pos_0_0_-123.434948822922_rot_0_-3.0181799479017264_20_-3.0181799479017264_20_3.0181799479017264_0_3.0181799479017264_points_3_height
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_-15_-7.5_16.5_pos_0_0_-123.434948822922_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
@@ -4416,6 +5054,8 @@ thing:
   - oobb_nut_shape_negative_type_m3_radius_name_2.5_depth_-15_-7.5_17.0_pos_0_0_-123.434948822922_rot_laser_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_-15_-7.5_17.0_pos_0_0_-123.434948822922_rot_0_-2.7683316189099156_20_-2.7683316189099156_20_2.7683316189099156_0_2.7683316189099156_points_2.5_height
   - oobb_hole_shape_negative_type_m3_radius_name_25.2_depth_-15_-7.5_-0.1_pos
+  - oobb_cylinder_shape_negative_type_0.8_depth_7.5_-15_-0.1_pos_bottom_zz_2.3_radius_1_1.75_radius_2
+  - oobb_cylinder_shape_negative_type_0.8_depth_7.5_-15_24.3_pos_bottom_zz_1.75_radius_1_2.3_radius_2
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_7.5_-15_5.5_pos_0_0_-33.43494882292201_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
   - polygon_shape_negative_type_7.5_-15_5.5_pos_0_0_-33.43494882292201_rot_0_-3.0181799479017264_20_-3.0181799479017264_20_3.0181799479017264_0_3.0181799479017264_points_3_height
   - oobb_nut_shape_negative_type_m3_radius_name_3_depth_7.5_-15_16.5_pos_0_0_-33.43494882292201_rot_3dpr_mode_bottom_zz_false_hole_true_overhang
@@ -4445,11 +5085,11 @@ thing:
     filter: ''
     modes:
     - 3dpr
-    navigation: true
+    navigation: false
     oomp_mode: project
-    oomp_run: true
+    oomp_run: false
     overwrite: true
-    save_type: all
+    save_type: none
     taxonomy_1: oobb
     taxonomy_2: part
     taxonomy_3: organize
@@ -4458,7 +5098,7 @@ thing:
     taxonomy_6: core
     taxonomy_7: 3_diameter
     taxonomy_8: 25_depth
-    typ: all
+    typ: fast
   link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
   link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
   link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
@@ -4547,7 +5187,7 @@ thing:
       file_output: label_oomp.svg
       file_template: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
       search_and_replace: []
-    file_test: label_oomp.pdf
+    file_test: label_oomp.svg
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
   part_number: ''

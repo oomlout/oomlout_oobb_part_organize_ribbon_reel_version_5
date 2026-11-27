@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import trimesh
 import yaml
 
-from working_gridfinity import DEPTHS, ROOT, mesh_path, parts_for
+from working_gridfinity import DEPTHS, ROOT, mesh_path, parts_for, plate_meshes
 
 sys.path.insert(0, str(ROOT / "components/print_profiles"))
 from project_summary import SummaryPlate, publish_summary
@@ -24,16 +24,19 @@ def build():
     plates = []
     for size in (0, 2, 3):
         family = f"Gridfinity {size}x{size}" if size else "OOBB 7x7"
+        pair = plate_meshes(size) if size else None
         for depth in DEPTHS:
             ids = parts_for(size,depth)
             names = ["Plug plate","Socket plate"] if size else ["End cap A","End cap B"]
             names.extend([f"{depth} mm winding core", "Drive gear"])
             paths = [mesh_path(i) for i in ids]
+            meshes = [pair["plug"], pair["socket"]] if pair else []
+            meshes.extend(trimesh.load_mesh(path) for path in paths[len(meshes):])
             plates.append(SummaryPlate(
                 part_id=f"reel_{size or 7}x{size or 7}_{depth}mm",
                 name=f"{family} - {depth} mm ribbon space",
-                pieces=[(name,trimesh.load_mesh(path)) for name,path in zip(names,paths)],
-                source_stls=[path.relative_to(ROOT).as_posix() for path in paths],
+                pieces=[(name,mesh.copy()) for name,mesh in zip(names,meshes)],
+                source_stls=[path.relative_to(ROOT).as_posix() for path in dict.fromkeys(paths)],
                 notes="Print flat ribbon faces down, core and drive shaft upright. Add eight M3 nuts and eight M3 x 12 countersunk screws.",
             ))
     with tempfile.TemporaryDirectory() as tmp:

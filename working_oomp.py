@@ -116,7 +116,11 @@ def create_generic(**kwargs):
         #jinja_template replace
         if True:
             templates = []
-            templates.append({"template_folder": "default"})
+            templates.append({
+                "template_folder": "source_file/template_jinja/template_jinja_label_oomlout_76_2_mm_50_8_mm",
+                "output_filename": "label_oomp.svg",
+                "file_test": "label_oomp.svg",
+            })
             #templates.append({"template_folder": "source_file\\template_jinja\\template_jinja_postcard_image_main_oomlout_152_4_mm_101_6_mm", "output_filename": "postcard_oomp.svg"})
             convert_to_pdf = False
             convert_to_png = False

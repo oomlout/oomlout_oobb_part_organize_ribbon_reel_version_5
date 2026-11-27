@@ -57,6 +57,30 @@ id: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
 id_no_class: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
 id_no_size: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
 id_no_type: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
+id_oobb: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
+kwargs:
+  depth: 6
+  filter: ''
+  height: 3
+  modes:
+  - 3dpr
+  navigation: false
+  oomp_mode: project
+  oomp_run: false
+  overwrite: true
+  shaft_diameter: 15
+  shaft_length: 30
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: organize
+  taxonomy_4: ribbon
+  taxonomy_5: reel
+  taxonomy_6: drive_gear
+  taxonomy_7: 3_width
+  taxonomy_8: 3_height
+  taxonomy_9: 6_depth
+  typ: fast
+  width: 3
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
@@ -94,6 +118,7 @@ oobb_details:
   taxonomy_8: 3_height
   taxonomy_9: 6_depth
   width: 3
+oobb_name: drive_gear
 oobb_type: drive_gear
 oomlout_ai_roboclick_1:
   action_name: step_0_jinja_template_label_oomp.svg
@@ -152,9 +177,10 @@ oomlout_ai_roboclick_1:
     file_output: label_oomp.svg
     file_template: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
     search_and_replace: []
-  file_test: label_oomp.pdf
+  file_test: label_oomp.svg
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
+project_name: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5
 shaft_diameter: 15
 shaft_length: 30
 taxonomy_1: oobb

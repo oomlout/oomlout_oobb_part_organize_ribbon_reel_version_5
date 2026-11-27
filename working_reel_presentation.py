@@ -11,7 +11,7 @@ import sys
 from PIL import Image, ImageDraw
 import trimesh
 
-from working_gridfinity import BASE, CAP, DEPTHS, GEAR, ROOT, STEPS, core, mesh_path, parts_for, plate, WEB, STACK_SPACING, GEAR_THICKNESS
+from working_gridfinity import BASE, CAP, DEPTHS, GEAR, ROOT, STEPS, core, mesh_path, parts_for, plate, plate_meshes, HEAD_PLANE, GEAR_FACE, STACK_SPACING, GEAR_THICKNESS
 sys.path.insert(0, str(ROOT / "components"))
 from reel_presentation import assembly_booklet, assembly_viewer
 
@@ -23,8 +23,7 @@ LABELS = {CAP:"OOBB end cap", GEAR:"Four-peg drive gear"}
 for d in DEPTHS:
     LABELS[core(d)] = f"{d} mm ribbon core"
 for n in (2,3):
-    for side in ("plug","socket"):
-        LABELS[plate(n,side)] = f"Gridfinity {n} × {n} {side} plate"
+    LABELS[plate(n)] = f"Gridfinity {n} × {n} end plate pair"
 
 HARDWARE = {
     "nut": ("M3 hex nut","hardware_nut_m3","3vb5b"),
@@ -34,7 +33,7 @@ EYE = (1.15,-1.55,1.35)
 
 
 def version_folder(n):
-    return ROOT/"parts"/(plate(n,"socket") if n else CAP)
+    return ROOT/"parts"/(plate(n) if n else CAP)
 
 
 def family(n):
@@ -59,12 +58,21 @@ def plan_views():
     for n in (0,2,3):
         folder = version_folder(n)/"assembly/render/raw"
         a,b,drum,gear = parts_for(n,25)
-        screw_face = WEB if n else 3
+        plug_path, socket_path = mesh_path(a), mesh_path(b)
+        if n:
+            ends = plate_meshes(n)
+            plug_path, socket_path = CACHE/a/"plug.stl", CACHE/a/"socket.stl"
+            plug_path.parent.mkdir(parents=True, exist_ok=True)
+            ends["plug"].export(plug_path)
+            ends["socket"].export(socket_path)
+        bottom_head = HEAD_PLANE["plug"] if n else 3
+        top_head = HEAD_PLANE["socket"] if n else 3
+        gear_face = GEAR_FACE["socket"] if n else 3
         pieces = {
-            "plug":instance(mesh_path(a),"teal",rot=(180,0,0)),
-            "socket":instance(mesh_path(b),"teal",(0,0,25)),
+            "plug":instance(plug_path,"teal",rot=(180,0,0)),
+            "socket":instance(socket_path,"teal",(0,0,25)),
             "core":instance(mesh_path(drum),"black"),
-            "gear":instance(mesh_path(gear),"black",(0,0,25+screw_face+GEAR_THICKNESS),(180,0,0)),
+            "gear":instance(mesh_path(gear),"black",(0,0,25+gear_face+GEAR_THICKNESS),(180,0,0)),
         }
         for key, (label,identifier,code) in HARDWARE.items():
             pieces[key] = instance(CACHE/(key+".stl"),"steel")
@@ -77,8 +85,8 @@ def plan_views():
             for z in (5.8,16.8):
                 nuts.append(instance(pieces["nut"][0],"steel",(x,y,z),(0,0,angle)))
                 loose.append(instance(pieces["nut"][0],"steel",(x+8*ux,y+8*uy,z),(0,0,angle)))
-            bottom.append(instance(pieces["screw"][0],"steel",(x,y,-screw_face)))
-            top.append(instance(pieces["screw"][0],"steel",(x,y,25+screw_face),(180,0,0)))
+            bottom.append(instance(pieces["screw"][0],"steel",(x,y,-bottom_head)))
+            top.append(instance(pieces["screw"][0],"steel",(x,y,25+top_head),(180,0,0)))
         stage2 = [pieces["core"],*nuts,pieces["plug"],*bottom]
         stage3 = [*stage2,pieces["socket"],*top]
         view(folder/"step_01.png",[pieces["core"],*loose])
@@ -89,11 +97,11 @@ def plan_views():
         if n:
             fit = ROOT / "design_stages" / f"{n}x{n}"
             # Drives lift off the two faces that meet in a stack.
-            lower = [instance(mesh_path(a),"teal",(0,0,-25),(180,0,0)),
-                     instance(mesh_path(drum),"black",(0,0,-25)),instance(mesh_path(b),"teal")]
-            upper = [instance(mesh_path(a),"teal",(0,0,STACK_SPACING),(180,0,0)),
+            lower = [instance(plug_path,"teal",(0,0,-25),(180,0,0)),
+                     instance(mesh_path(drum),"black",(0,0,-25)),instance(socket_path,"teal")]
+            upper = [instance(plug_path,"teal",(0,0,STACK_SPACING),(180,0,0)),
                      instance(mesh_path(drum),"black",(0,0,STACK_SPACING)),
-                     instance(mesh_path(b),"teal",(0,0,STACK_SPACING+25))]
+                     instance(socket_path,"teal",(0,0,STACK_SPACING+25))]
             view(fit/"stacked_reels.png",lower+upper,(1,-1.7,0.8))
             view(fit/"corner_fit.png",[instance(fit/"corner_socket.stl","teal"),
                 instance(fit/"corner_plug.stl","teal",(0,-(n-1)*42,STACK_SPACING),(180,0,0))])
@@ -149,7 +157,10 @@ def book(n):
     parts = {}
     for key,identifier in zip(("plug","socket","core","gear"),ids):
         parts[key] = dict(key=key,id=identifier,name=LABELS[identifier],quantity=1)
-    if not n:
+    if n:
+        parts["plug"]["name"] = "Plug end plate"
+        parts["socket"]["name"] = "Socket end plate"
+    else:
         parts["plug"]["name"] = "First OOBB cap"
         parts["socket"]["name"] = "Second OOBB cap"
     for key,(name,identifier,code) in HARDWARE.items():
@@ -163,7 +174,8 @@ def book(n):
     details = ["The illustrations show the 25 mm core. The same assembly order applies to 50, 75 and 100 mm cores.",
                *STEPS, "Print the flat ribbon face on the bed. Use one drive per reel.", NOTICE]
     if n:
-        details.insert(1,f"{n*42-.5:g} mm square, on the 42 mm Gridfinity pitch. Lift the drive off the mating faces and stack plug-side down. The 1 mm web has a 5 mm diamond lead-in at the ribbon slit.")
+        details.insert(2,"Align the four M3 mounting holes before tightening. Turn the core end for end if needed. The ribbon slit opens through the full socket lip. The 45 mm central square clears the drive.")
+        details.insert(1,f"{n*42-.5:g} mm square, on the 42 mm Gridfinity pitch. Print the paired file once. Lift the drive off the mating faces and stack plug-side down. The 1 mm web has a 5 mm diamond lead-in at the ribbon slit.")
     data = dict(style=json.loads((TOOLS/"style.json").read_text()),parts=parts,
                 printed_keys=list(parts)[:4], configuration_title=family(n)+" ribbon reel",steps=steps,
                 physical_item_count=20,source_sha256={i:hashlib.sha256(mesh_path(i).read_bytes()).hexdigest() for i in ids},

@@ -443,7 +443,7 @@ def get_gridfinity_end(thing, **kwargs):
     oobb.append_full(thing, type="positive", shape="raw_scad",
                      source=(ROOT / "source_file/gridfinity_end.scad").read_text(encoding="utf-8"),
                      module="gridfinity_end", pos=kwargs.get("pos", [0, 0, 0]),
-                     module_kwargs={"n": kwargs["cells"], "side": kwargs["side"], "web": kwargs["web"]})
+                     module_kwargs={"n": kwargs["cells"], "web": kwargs["web"]})
 
 
 def get_drive_gear(thing, **kwargs):

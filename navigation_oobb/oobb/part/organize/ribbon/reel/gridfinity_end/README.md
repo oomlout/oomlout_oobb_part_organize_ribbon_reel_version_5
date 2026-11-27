@@ -1,4 +1,4 @@
 # gridfinity end
 
-- [2x2](2x2/)
-- [3x3](3x3/)
+- [2x2](../../../../../../../parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/)
+- [3x3](../../../../../../../parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/)

@@ -11,7 +11,7 @@ import manifold3d as md
 import numpy as np
 import trimesh
 
-from working_gridfinity import DEPTHS, GEAR, ROOT, core, mesh_path, plate, WEB, FOOT, RIM, STACK_SPACING, GEAR_FACE, GEAR_THICKNESS
+from working_gridfinity import DEPTHS, GEAR, ROOT, core, mesh_path, plate, WEB, FOOT, RIM, STACK_SPACING, GEAR_FACE, GEAR_THICKNESS, plate_meshes, pair_offset, HEAD_PLANE, SOCKET_FLOOR, SOCKET_DEPTH
 
 SEATED = STACK_SPACING
 ROOT_FIT = ROOT / "design_stages"
@@ -22,6 +22,10 @@ def solid(path):
     mesh = trimesh.load_mesh(path)
     if not mesh.is_volume or mesh.body_count != 1:
         raise ValueError(f"Expected one watertight body in {path}")
+    return mesh_solid(mesh, path)
+
+
+def mesh_solid(mesh, path):
     shape = md.Manifold(md.Mesh64(mesh.vertices.astype(float), mesh.faces.astype("uint64")))
     if shape.status() != md.Error.NoError:
         raise ValueError(f"Invalid solid in {path}: {shape.status()}")
@@ -44,11 +48,15 @@ def export_scad(folder, name, contents, printable=False):
 def run_size(n):
     folder = ROOT_FIT / f"{n}x{n}"
     folder.mkdir(parents=True, exist_ok=True)
-    ids = {"plug": plate(n, "plug"), "socket": plate(n, "socket"), "gear": GEAR,
+    ids = {"pair": plate(n), "gear": GEAR,
            **{f"core{d}": core(d) for d in DEPTHS}}
-    shapes = {key: solid(mesh_path(identifier)) for key, identifier in ids.items()}
+    shapes = {key: solid(mesh_path(identifier)) for key, identifier in ids.items() if key != "pair"}
+    shapes.update({side: mesh_solid(mesh, plate(n)) for side,mesh in plate_meshes(n).items()})
     modules = "\n".join(f'module {key}() {{ import("{Path(os.path.relpath(mesh_path(identifier), folder)).as_posix()}"); }}'
                         for key, identifier in ids.items())
+    for side,shift in (("plug",pair_offset(n)),("socket",-pair_offset(n))):
+        modules += (f'\nmodule {side}() {{ intersection() {{ translate([{shift},0,0]) pair(); '
+                    f'translate([{-21*n},{-21*n},-1]) cube([{42*n},{42*n},10]); }} }}\n')
     (folder / "models.scad").write_text(modules, encoding="utf-8")
     preamble = "use <models.scad>;\n"
     # Use the outer corner so the coupon captures both legs of the perimeter rim.
@@ -58,6 +66,17 @@ def run_size(n):
                            ("gear_seat", "translate([-25,-25,-1]) cube([50,50,17]);")]:
             export_scad(folder, f"{name}_{side}", preamble +
                         f"intersection() {{ {side}(); {crop} }}", True)
+    # Keep both sides of the actual slit attached with a short bridge at the
+    # back of the coupon. The first 8 mm of the opening is production geometry.
+    edge = 21*n - 0.25
+    export_scad(folder, "ribbon_entry", preamble + f"""
+union() {{
+    intersection() {{
+        socket();
+        translate([{edge-10},-6,-1]) cube([10.1,12,{WEB+RIM+2}]);
+    }}
+    translate([{edge-10},-1,0]) cube([2,2,{WEB}]);
+}}""", True)
     plug_gear_z = GEAR_FACE["plug"] + GEAR_THICKNESS
     export_scad(folder, "gear_seated", preamble +
                 f'color("turquoise") plug(); color("dimgray") translate([0,0,{plug_gear_z}]) rotate([180,0,0]) gear();')
@@ -102,11 +121,44 @@ color("dimgray") {{
             ys = [hit.position[1] for hit in hits]
             if not np.allclose(ys,[-width/2,width/2],atol=0.002):
                 raise ValueError(f"{side} ribbon guide at {inset} mm: {ys}")
+        holes = []
+        for loop in body.slice(WEB/2).to_polygons():
+            # Hole contours are clockwise. The open ribbon slit belongs to the outline.
+            if np.sum(loop[:,0]*np.roll(loop[:,1],-1)-loop[:,1]*np.roll(loop[:,0],-1)) < 0:
+                low,high = loop.min(axis=0),loop.max(axis=0)
+                holes.append(tuple(np.round([*((low+high)/2),*(high-low)],3)))
+        expected = [(x,y,6.5,6.5) for x in (-15,15) for y in (-15,15)]+[(0,0,17,17)]
+        sign = -1 if side=="plug" else 1
+        stations = [(15,7.5),(-7.5,15),(-15,-7.5),(7.5,-15)]
+        head = HEAD_PLANE[side]
+        diameter = round(3.4 + 2*max(0, WEB/2-(head-1.5)), 3)
+        expected += [(x,sign*y,diameter,diameter) for x,y in stations]
+        if sorted(holes) != sorted(expected):
+            raise ValueError(f"{side} hole pattern: {holes}")
+        for x,y in stations:
+            y *= sign
+            for recess in (0.1,0.75,1.4):
+                z = head-recess
+                hits = body.ray_cast((x,y,z),(x+4,y,z))
+                if not hits or abs(hits[0].position[0]-x-(3.2-recess))>0.005:
+                    raise ValueError(f"Incomplete {side} countersink at {x},{y},{z}")
         if side=="socket":
-            # Across an interior cell boundary the socket has only its web.
-            hits = body.ray_cast((c+21,c+7,-1),(c+21,c+7,8))
-            if not np.allclose([h.position[2] for h in hits],[0,WEB]):
-                raise ValueError("Unexpected interior socket rib")
+            for inset in (0.1,1,3,7):
+                if body.ray_cast((edge-inset,0,-1),(edge-inset,0,8)):
+                    raise ValueError("Socket lip obstructs the ribbon slot")
+            clear = md.Manifold.cube((44.99,44.99,RIM)).translate((-22.495,-22.495,SOCKET_FLOOR+0.001))
+            interference("socket_central_oobb_3x3_clear",body,clear)
+            for i in range(1,n):
+                boundary = (i-n/2)*42
+                for end in (-1,1):
+                    outer = end*(edge-7)
+                    for x,y in ((boundary,outer),(outer,boundary)):
+                        # On the entry spoke, probe beside the ribbon slit.
+                        if x>22 and abs(y)<0.75:
+                            y=1.7
+                        heights = [hit.position[2] for hit in body.ray_cast((x,y,-1),(x,y,8))]
+                        if len(heights)!=2 or abs(heights[0])>1e-4 or heights[1]<SOCKET_FLOOR+2.5:
+                            raise ValueError(f"Missing socket rib at {(x,y)}")
         interference(side + "_gear_seated", body, gear)
         interference(side + "_gear_overtravel_0.1mm", body, gear.translate((0,0,-0.1)), True)
         interference(side + "_gear_rotated_12deg", body, gear.rotate((0,0,12)), True)
@@ -117,7 +169,8 @@ color("dimgray") {{
                 bore = md.Manifold.cylinder(length, 3.25, circular_segments=64).translate((x,y,face-length))
                 interference(f"{side}_open_bore_{x}_{y}", body, bore)
                 interference(f"{side}_peg_engagement_{x}_{y}", gear, bore, True)
-        hits = body.ray_cast((c+21,c-4,-1), (c+21,c-4,17))
+        sample_x = c+21 if side=="plug" else c
+        hits = body.ray_cast((sample_x,c-4,-1), (sample_x,c-4,17))
         zs = [hit.position[2] for hit in hits]
         if not np.allclose(zs, [0,1], atol=1e-5):
             raise ValueError(f"{side} ribbon web at sample: {zs}")
@@ -139,7 +192,7 @@ color("dimgray") {{
     ref_path = export_scad(folder, "reference_baseplate", ref + f"\nreference_plate({n});", True)
     interference("reference_baseplate", solid(ref_path.with_suffix(".stl")), rotated.translate((0,0,WEB+FOOT)))
     ref_path = export_scad(folder, "reference_bin_base", ref + f"\nreference_base({n});", True)
-    interference("reference_bin_base", socket, solid(ref_path.with_suffix(".stl")).translate((0,0,WEB)))
+    interference("reference_bin_base", socket, solid(ref_path.with_suffix(".stl")).translate((0,0,SOCKET_FLOOR)))
     hardware = ROOT_FIT / "hardware"
     hardware.mkdir(exist_ok=True)
     for name in ("nut","screw"):
@@ -158,13 +211,20 @@ color("dimgray") {{
                 # Convex external nut envelope swept over the entire insertion path.
                 sweep = md.Manifold.batch_hull([installed,start])
                 interference(f"nut_path_{depth}_{x}_{y}_{z:g}", drum, sweep)
-            interference(f"screw_to_core_{depth}_{x}_{y}",drum,screw.translate((x,y,-WEB)))
+            for side,head in HEAD_PLANE.items():
+                interference(f"screw_to_core_{side}_{depth}_{x}_{y}",drum,screw.translate((x,y,-head)))
+                if 12-head < 8.2:
+                    raise ValueError(f"{side} screw does not reach through the nut")
+        # Check actual installed orientations against both ends of the core.
         for side in ("plug","socket"):
-            interference(f"countersink_{side}_{x}_{y}",shapes[side],
-                         screw.rotate(FLIP).translate((x,y,WEB)))
-            gear = shapes["gear"].rotate(FLIP).translate((0,0,GEAR_FACE[side]+GEAR_THICKNESS))
-            interference(f"gear_hardware_{side}_{x}_{y}",gear,screw.rotate(FLIP).translate((x,y,WEB)))
+            local_y = -y if side=="plug" else y
+            installed_screw = screw.rotate(FLIP).translate((x,local_y,HEAD_PLANE[side]))
+            interference(f"countersink_{side}_{x}_{local_y}",shapes[side],installed_screw)
+            installed_gear = shapes["gear"].rotate(FLIP).translate((0,0,GEAR_FACE[side]+GEAR_THICKNESS))
+            interference(f"gear_hardware_{side}_{x}_{local_y}",installed_gear,installed_screw)
     report = dict(size=n, footprints_mm=[n*42-.5]*2, measured_web_mm=1.0,
+                  drive_and_shaft_holes_per_plate=5, core_mounting_holes_per_plate=4, socket_rib_keepout_mm=[45,45], socket_slot_open_through_lip=True,
+                  socket_profile_depth_mm=SOCKET_DEPTH, countersink_depth_mm=1.5, screw_head_planes_mm=HEAD_PLANE,
                   plug_total_mm=WEB+FOOT, socket_total_mm=WEB+RIM, diamond_mouth_mm=5, slit_mm=1.5,
                   seated_ribbon_plane_separation_mm=SEATED, intersection_volumes_mm3=checks,
                   sha256={key:hashlib.sha256(mesh_path(v).read_bytes()).hexdigest() for key,v in ids.items()})

@@ -57,6 +57,26 @@ id: oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 id_no_class: oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 id_no_size: oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 id_no_type: oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
+id_oobb: oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
+kwargs:
+  depth: 25
+  diameter: 3
+  filter: ''
+  modes:
+  - 3dpr
+  navigation: false
+  oomp_mode: project
+  oomp_run: false
+  overwrite: true
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: organize
+  taxonomy_4: ribbon
+  taxonomy_5: reel
+  taxonomy_6: core
+  taxonomy_7: 3_diameter
+  taxonomy_8: 25_depth
+  typ: fast
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
@@ -90,6 +110,7 @@ oobb_details:
   taxonomy_6: core
   taxonomy_7: 3_diameter
   taxonomy_8: 25_depth
+oobb_name: core
 oobb_type: core
 oomlout_ai_roboclick_1:
   action_name: step_0_jinja_template_label_oomp.svg
@@ -141,9 +162,10 @@ oomlout_ai_roboclick_1:
     file_output: label_oomp.svg
     file_template: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
     search_and_replace: []
-  file_test: label_oomp.pdf
+  file_test: label_oomp.svg
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
+project_name: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

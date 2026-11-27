@@ -1117,6 +1117,11 @@ difference() {
 				polygon(points = [[-2.5, 0], [0, -2.5], [2.5, 0], [0, 2.5]]);
 			}
 		}
+		translate(v = [52.0, 0, -0.1]) {
+			linear_extrude(height = 3.2) {
+				polygon(points = [[-2.5, 0], [0, -2.5], [2.5, 0], [0, 2.5]]);
+			}
+		}
 		translate(v = [36.25, 0.0, -0.1]) {
 			cube(size = [1.5, 30, 3.2]);
 		}

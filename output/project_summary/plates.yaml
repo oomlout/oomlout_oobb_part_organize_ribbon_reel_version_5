@@ -11,7 +11,6 @@ files:
     name: OOBB 7x7 - 25 mm ribbon space
     source_stls:
     - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -22,7 +21,6 @@ files:
     part_id: reel_7x7_50mm
     name: OOBB 7x7 - 50 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
@@ -35,7 +33,6 @@ files:
     name: OOBB 7x7 - 75 mm ribbon space
     source_stls:
     - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -47,7 +44,6 @@ files:
     name: OOBB 7x7 - 100 mm ribbon space
     source_stls:
     - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -58,8 +54,7 @@ files:
     part_id: reel_2x2_25mm
     name: Gridfinity 2x2 - 25 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -70,8 +65,7 @@ files:
     part_id: reel_2x2_50mm
     name: Gridfinity 2x2 - 50 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -82,8 +76,7 @@ files:
     part_id: reel_2x2_75mm
     name: Gridfinity 2x2 - 75 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -94,8 +87,7 @@ files:
     part_id: reel_2x2_100mm
     name: Gridfinity 2x2 - 100 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -106,8 +98,7 @@ files:
     part_id: reel_3x3_25mm
     name: Gridfinity 3x3 - 25 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -120,8 +111,7 @@ files:
     part_id: reel_3x3_50mm
     name: Gridfinity 3x3 - 50 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -132,8 +122,7 @@ files:
     part_id: reel_3x3_75mm
     name: Gridfinity 3x3 - 75 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -144,8 +133,7 @@ files:
     part_id: reel_3x3_100mm
     name: Gridfinity 3x3 - 100 mm ribbon space
     source_stls:
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_plug/3dpr.stl
-    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_socket/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
     - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
     printed_pieces: 4
@@ -165,18 +153,20 @@ makerworld:
   hardware: Eight M3 hex nuts and eight M3 x 12 mm countersunk screws per reel.
   description: Printable ribbon reels with 25, 50, 75 or 100 mm winding space. Choose
     the original OOBB cap or matching 2x2 and 3x3 Gridfinity end plates. Each named
-    build plate makes one reel and its removable four-peg drive. The 1 mm ribbon web
-    carries standard feet or a shallow perimeter rim. A 5 mm diamond mouth guides
-    ribbon into the slit. Fit has been checked in CAD. Print the corner and gear-seat
-    gauges to check your machine.
+    build plate makes one reel and its removable four-peg drive. Each Gridfinity size
+    includes both plates in one file. A 1 mm ribbon web carries the feet or a full-depth
+    4.65 mm socket profile. The ribbon entry opens through the outer lip. Inner grid
+    ribs stop at the central 45 mm OOBB square. A 5 mm diamond mouth guides ribbon
+    into the slit. Fit has been checked in CAD. Print the corner and gear-seat gauges
+    to check your machine.
   cover_image: output/project_summary/cover.png
   additional_images:
-  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_plug/3dpr_presentation.png
-  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_socket/3dpr_presentation.png
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr_presentation.png
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr_presentation.png
   - design_stages/2x2/corner_fit.png
   assembly_guides:
-  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_socket/assembly/assembly_instructions.pdf
-  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_socket/assembly/assembly_instructions.pdf
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/assembly_instructions.pdf
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/assembly/assembly_instructions.pdf
   category_browser_url: https://makerworld.com/en/3d-models
   category_list_url: https://github.com/iamdjem/modelprep/blob/main/deploy/src/data/makerworld-categories.json
   field_inputs:

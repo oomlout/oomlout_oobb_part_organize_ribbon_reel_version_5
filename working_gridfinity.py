@@ -6,9 +6,12 @@ PREFIX = "oobb_part_organize_ribbon_reel_"
 DEPTHS = (25, 50, 75, 100)
 WEB = 1.0
 FOOT = 4.75
-RIM = 1.6
-STACK_SPACING = 2*WEB + FOOT
-GEAR_FACE = {"plug": WEB+FOOT, "socket": WEB}
+SOCKET_DEPTH = 4.65
+SOCKET_FLOOR = WEB + 0.8
+RIM = SOCKET_FLOOR - WEB + SOCKET_DEPTH
+STACK_SPACING = SOCKET_FLOOR + WEB + FOOT
+HEAD_PLANE = {"plug": WEB+2.25, "socket": SOCKET_FLOOR}
+GEAR_FACE = {"plug": WEB+FOOT, "socket": SOCKET_FLOOR}
 GEAR_THICKNESS = 6
 GEAR = PREFIX + "drive_gear_3_width_3_height_6_depth"
 CAP = PREFIX + "end_cap_7_width_7_height_3_depth"
@@ -25,26 +28,40 @@ def core(depth):
     return PREFIX + f"core_3_diameter_{depth}_depth"
 
 
-def plate(n, side):
-    return PREFIX + f"gridfinity_end_{n}x{n}_{side}"
+def plate(n):
+    return PREFIX + f"gridfinity_end_{n}x{n}"
+
+
+def pair_offset(n):
+    return (n * 42 - 0.5 + 2) / 2
+
+
+def plate_meshes(n):
+    """Extract the plug (left) and socket (right), centred for assembly."""
+    import numpy as np
+    import trimesh
+
+    pair = trimesh.load_mesh(mesh_path(plate(n)))
+    bodies = sorted(pair.split(only_watertight=False), key=lambda body: body.bounds[0, 0])
+    if len(bodies) != 2 or not all(body.is_volume for body in bodies):
+        raise ValueError(f"{plate(n)} must contain two closed bodies")
+
+    plug, socket = bodies
+    for body, shift in ((plug, pair_offset(n)), (socket, -pair_offset(n))):
+        body.apply_translation((shift, 0, 0))
+        centre = body.bounds.mean(axis=0)[:2]
+        if not np.allclose(centre, 0, atol=0.0001):
+            raise ValueError(f"Unexpected body placement in {plate(n)}")
+    return {"plug": plug, "socket": socket}
 
 
 def definitions():
-    options = []
-    for cells in (2, 3):
-        for side in ("plug", "socket"):
-            options.append({
-                "oobb_type": "gridfinity_end",
-                "cells": cells,
-                "side": side,
-                "web": WEB,
-            })
-    return options
+    return [{"oobb_type": "gridfinity_end", "cells": n, "web": WEB} for n in (2, 3)]
 
 
 def parts_for(n, depth):
-    ends = [plate(n, "plug"), plate(n, "socket")] if n else [CAP, CAP]
-    return [*ends, core(depth), GEAR]
+    end = plate(n) if n else CAP
+    return [end, end, core(depth), GEAR]
 
 
 def mesh_path(part_id):

@@ -592,6 +592,36 @@ difference() {
 				}
 			}
 		}
+		translate(v = [-15, -15, -0.10000000000000009]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [-15, -15, 22.8]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [-15, 15, -0.10000000000000009]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [-15, 15, 22.8]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [15, -15, -0.10000000000000009]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [15, -15, 22.8]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [15, 15, -0.10000000000000009]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [15, 15, 22.8]) {
+			cylinder(h = 2.3, r = 3.25);
+		}
+		translate(v = [15, 7.5, -0.09999999999999998]) {
+			cylinder(h = 0.8, r1 = 2.3, r2 = 1.75);
+		}
+		translate(v = [15, 7.5, 24.3]) {
+			cylinder(h = 0.8, r1 = 1.75, r2 = 2.3);
+		}
 		translate(v = [15, 7.5, 5.5]) {
 			rotate(a = [0, 0, 56.56505117707799]) {
 				linear_extrude(height = 3) {
@@ -608,6 +638,12 @@ difference() {
 		}
 		translate(v = [15, 7.5, -0.1]) {
 			cylinder(h = 25.2, r = 1.8);
+		}
+		translate(v = [-7.5, 15, -0.09999999999999998]) {
+			cylinder(h = 0.8, r1 = 2.3, r2 = 1.75);
+		}
+		translate(v = [-7.5, 15, 24.3]) {
+			cylinder(h = 0.8, r1 = 1.75, r2 = 2.3);
 		}
 		translate(v = [-7.5, 15, 5.5]) {
 			rotate(a = [0, 0, 146.56505117707798]) {
@@ -626,6 +662,12 @@ difference() {
 		translate(v = [-7.5, 15, -0.1]) {
 			cylinder(h = 25.2, r = 1.8);
 		}
+		translate(v = [-15, -7.5, -0.09999999999999998]) {
+			cylinder(h = 0.8, r1 = 2.3, r2 = 1.75);
+		}
+		translate(v = [-15, -7.5, 24.3]) {
+			cylinder(h = 0.8, r1 = 1.75, r2 = 2.3);
+		}
 		translate(v = [-15, -7.5, 5.5]) {
 			rotate(a = [0, 0, -123.434948822922]) {
 				linear_extrude(height = 3) {
@@ -642,6 +684,12 @@ difference() {
 		}
 		translate(v = [-15, -7.5, -0.1]) {
 			cylinder(h = 25.2, r = 1.8);
+		}
+		translate(v = [7.5, -15, -0.09999999999999998]) {
+			cylinder(h = 0.8, r1 = 2.3, r2 = 1.75);
+		}
+		translate(v = [7.5, -15, 24.3]) {
+			cylinder(h = 0.8, r1 = 1.75, r2 = 2.3);
 		}
 		translate(v = [7.5, -15, 5.5]) {
 			rotate(a = [0, 0, -33.43494882292201]) {

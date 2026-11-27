@@ -26,7 +26,7 @@ bip_39_full_array:
 - habit
 bip_39_full_no_space: raccoonbelievesqueezetherethriveunderwarriorstrikerescuetideerodehabit
 bip_39_full_space: raccoon believe squeeze there thrive under warrior strike rescue
-    tide erode habit
+  tide erode habit
 bip_39_full_underscore: raccoon_believe_squeeze_there_thrive_under_warrior_strike_rescue_tide_erode_habit
 depth: 75
 diameter: 3
@@ -35,6 +35,26 @@ id: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
 id_no_class: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
 id_no_size: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
 id_no_type: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
+id_oobb: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
+kwargs:
+  depth: 75
+  diameter: 3
+  filter: ''
+  modes:
+  - 3dpr
+  navigation: false
+  oomp_mode: project
+  oomp_run: false
+  overwrite: true
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: organize
+  taxonomy_4: ribbon
+  taxonomy_5: reel
+  taxonomy_6: core
+  taxonomy_7: 3_diameter
+  taxonomy_8: 75_depth
+  typ: fast
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
@@ -55,73 +75,75 @@ name_proper: Oobb Part Organize Ribbon Reel Core 3 Diameter 75 Depth
 name_space: oobb part organize ribbon reel core 3 diameter 75 depth
 name_upper: OOBB PART ORGANIZE RIBBON REEL CORE 3 DIAMETER 75 DEPTH
 oobb_details:
-    depth: 75
-    diameter: 3
-    oobb_type: core
-    run_scad: true
-    run_solidcraft: false
-    taxonomy_1: oobb
-    taxonomy_2: part
-    taxonomy_3: organize
-    taxonomy_4: ribbon
-    taxonomy_5: reel
-    taxonomy_6: core
-    taxonomy_7: 3_diameter
-    taxonomy_8: 75_depth
+  depth: 75
+  diameter: 3
+  oobb_type: core
+  run_scad: true
+  run_solidcraft: false
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: organize
+  taxonomy_4: ribbon
+  taxonomy_5: reel
+  taxonomy_6: core
+  taxonomy_7: 3_diameter
+  taxonomy_8: 75_depth
+oobb_name: core
 oobb_type: core
 oomlout_ai_roboclick_1:
-    action_name: step_0_jinja_template_label_oomp.svg
-    actions:
-    -   command: text_jinja_template
-        convert_to_pdf: false
-        convert_to_png: false
-        dict_data:
-            depth: 75
-            diameter: 3
-            directory: parts\oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
-            name: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
-            name_proper: Oobb Part Organize Ribbon Reel Core 3 Diameter 75 Depth
-            name_space: oobb part organize ribbon reel core 3 diameter 75 depth
-            name_upper: OOBB PART ORGANIZE RIBBON REEL CORE 3 DIAMETER 75 DEPTH
-            oobb_details:
-                depth: 75
-                diameter: 3
-                oobb_type: core
-                run_scad: true
-                run_solidcraft: false
-                taxonomy_1: oobb
-                taxonomy_2: part
-                taxonomy_3: organize
-                taxonomy_4: ribbon
-                taxonomy_5: reel
-                taxonomy_6: core
-                taxonomy_7: 3_diameter
-                taxonomy_8: 75_depth
-            oobb_type: core
-            taxonomy_1: oobb
-            taxonomy_10: ''
-            taxonomy_11: ''
-            taxonomy_12: ''
-            taxonomy_13: ''
-            taxonomy_14: ''
-            taxonomy_15: ''
-            taxonomy_2: part
-            taxonomy_3: organize
-            taxonomy_4: ribbon
-            taxonomy_5: reel
-            taxonomy_6: core
-            taxonomy_7: 3_diameter
-            taxonomy_8: 75_depth
-            taxonomy_9: ''
-            url_chat: ''
-        dict_data_files: {}
-        dict_data_files_exists: {}
-        file_output: label_oomp.svg
-        file_template: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
-        search_and_replace: []
-    file_test: label_oomp.pdf
-    retries_until_complete: 0
+  action_name: step_0_jinja_template_label_oomp.svg
+  actions:
+  - command: text_jinja_template
+    convert_to_pdf: false
+    convert_to_png: false
+    dict_data:
+      depth: 75
+      diameter: 3
+      directory: parts\oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
+      name: oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
+      name_proper: Oobb Part Organize Ribbon Reel Core 3 Diameter 75 Depth
+      name_space: oobb part organize ribbon reel core 3 diameter 75 depth
+      name_upper: OOBB PART ORGANIZE RIBBON REEL CORE 3 DIAMETER 75 DEPTH
+      oobb_details:
+        depth: 75
+        diameter: 3
+        oobb_type: core
+        run_scad: true
+        run_solidcraft: false
+        taxonomy_1: oobb
+        taxonomy_2: part
+        taxonomy_3: organize
+        taxonomy_4: ribbon
+        taxonomy_5: reel
+        taxonomy_6: core
+        taxonomy_7: 3_diameter
+        taxonomy_8: 75_depth
+      oobb_type: core
+      taxonomy_1: oobb
+      taxonomy_10: ''
+      taxonomy_11: ''
+      taxonomy_12: ''
+      taxonomy_13: ''
+      taxonomy_14: ''
+      taxonomy_15: ''
+      taxonomy_2: part
+      taxonomy_3: organize
+      taxonomy_4: ribbon
+      taxonomy_5: reel
+      taxonomy_6: core
+      taxonomy_7: 3_diameter
+      taxonomy_8: 75_depth
+      taxonomy_9: ''
+      url_chat: ''
+    dict_data_files: {}
+    dict_data_files_exists: {}
+    file_output: label_oomp.svg
+    file_template: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5\source_file\template_jinja\template_jinja_label_oomlout_76_2_mm_50_8_mm\working.svg.j2
+    search_and_replace: []
+  file_test: label_oomp.svg
+  retries_until_complete: 0
 oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_75_depth
+project_name: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

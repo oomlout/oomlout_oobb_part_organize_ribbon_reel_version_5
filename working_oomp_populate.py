@@ -17,7 +17,7 @@ def main(**kwargs):
             raise ValueError("End caps must be square")
         taxonomy = ["oobb", "part", "organize", "ribbon", "reel", option["oobb_type"]]
         if option["oobb_type"] == "gridfinity_end":
-            taxonomy.extend([f'{option["cells"]}x{option["cells"]}', option["side"]])
+            taxonomy.append(f'{option["cells"]}x{option["cells"]}')
         elif option["oobb_type"] == "core":
             taxonomy.extend([f'{option["diameter"]}_diameter', f'{option["depth"]}_depth'])
         else:

@@ -130,8 +130,8 @@
   ],
   "physical_item_count": 20,
   "source_sha256": {
-    "oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth": "c3cb9fef782f7fcec02954578f4b51c16f709829f5214833dfccdc426f444b83",
-    "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth": "57dc8aad8e8874e6c26ca47435644538fd69305ea821426f566ff866622ca867",
+    "oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth": "68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381",
+    "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth": "d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b",
     "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
   },
   "book": {

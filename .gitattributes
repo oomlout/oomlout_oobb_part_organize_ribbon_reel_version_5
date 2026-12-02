@@ -3,3 +3,4 @@
 *.3mf binary
 *.stl binary
 *.pdf binary
+/parts/*/assembly/assembly_instructions.html binary

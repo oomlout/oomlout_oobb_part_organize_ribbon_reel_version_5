@@ -20,7 +20,7 @@ from project_summary import SummaryPlate, publish_summary
 OUTPUT = ROOT / "output/project_summary"
 
 
-def build():
+def build_plates():
     plates = []
     for size in (0, 2, 3):
         family = f"Gridfinity {size}x{size}" if size else "OOBB 7x7"
@@ -33,12 +33,18 @@ def build():
             meshes = [pair["plug"], pair["socket"]] if pair else []
             meshes.extend(trimesh.load_mesh(path) for path in paths[len(meshes):])
             plates.append(SummaryPlate(
-                part_id=f"reel_{size or 7}x{size or 7}_{depth}mm",
+                part_id=ids[0],
                 name=f"{family} - {depth} mm ribbon space",
                 pieces=[(name,mesh.copy()) for name,mesh in zip(names,meshes)],
+                filaments=[1, 1, 4, 4],
                 source_stls=[path.relative_to(ROOT).as_posix() for path in dict.fromkeys(paths)],
-                notes="Print flat ribbon faces down, core and drive shaft upright. Add eight M3 nuts and eight M3 x 12 countersunk screws.",
+                notes="Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.",
             ))
+    return plates
+
+
+def build():
+    plates = build_plates()
     with tempfile.TemporaryDirectory() as tmp:
         template = Path(tmp) / "settings.3mf"
         with ZipFile(template,"w") as archive:
@@ -84,6 +90,6 @@ def write_upload_readme(manifest):
 
 
 if __name__ == "__main__":
-    build()
-    slice_profiles()
+    from working_3mf import main
+    main(slice_profiles=True)
 

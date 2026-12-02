@@ -1,0 +1,463 @@
+project: OOBB ribbon reels
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 12
+files:
+- file: working.3mf
+  sha256: e26c270171ab43399476f7366a6b4a38e20a9d070cfe670c473b5215906887e1
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 25 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 25 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 50 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - f174b366cea6fbba97f7c4c576c63802e2f6fbc99821e29f946a6fcc419469fc
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 50 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 75 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - 0fda271156b3fbe1209a5bad88db40c0d444c1449c18f59b50d2843f08ba203a
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 75 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 100 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - 93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 100 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_2x2
+    name: Gridfinity 2x2 - 25 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - afe1e3556a5ce0c2bd1e91feb75090eb980ef8c48f74ed11dd44678ec669cc25
+    - d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 25 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 6
+    catalogue_plate: 6
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_2x2
+    name: Gridfinity 2x2 - 50 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - afe1e3556a5ce0c2bd1e91feb75090eb980ef8c48f74ed11dd44678ec669cc25
+    - f174b366cea6fbba97f7c4c576c63802e2f6fbc99821e29f946a6fcc419469fc
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 50 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 7
+    catalogue_plate: 7
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_2x2
+    name: Gridfinity 2x2 - 75 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - afe1e3556a5ce0c2bd1e91feb75090eb980ef8c48f74ed11dd44678ec669cc25
+    - 0fda271156b3fbe1209a5bad88db40c0d444c1449c18f59b50d2843f08ba203a
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 75 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 8
+    catalogue_plate: 8
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_2x2
+    name: Gridfinity 2x2 - 100 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - afe1e3556a5ce0c2bd1e91feb75090eb980ef8c48f74ed11dd44678ec669cc25
+    - 93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 100 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 9
+    catalogue_plate: 9
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_3x3
+    name: Gridfinity 3x3 - 25 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 5eb653dd34602195e61ac8ea887f16b6ecb1a190c73cfcb3b5c055a8de951c31
+    - d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 25 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+- file: working_2.3mf
+  sha256: 9d389e86dc8d62d9662cd34d7463ae2d8521b19b35ca2ab37acc4ca8a66dbb7f
+  plates:
+  - plate: 1
+    catalogue_plate: 10
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_3x3
+    name: Gridfinity 3x3 - 50 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 5eb653dd34602195e61ac8ea887f16b6ecb1a190c73cfcb3b5c055a8de951c31
+    - f174b366cea6fbba97f7c4c576c63802e2f6fbc99821e29f946a6fcc419469fc
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 50 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 2
+    catalogue_plate: 11
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_3x3
+    name: Gridfinity 3x3 - 75 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 5eb653dd34602195e61ac8ea887f16b6ecb1a190c73cfcb3b5c055a8de951c31
+    - 0fda271156b3fbe1209a5bad88db40c0d444c1449c18f59b50d2843f08ba203a
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 75 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 3
+    catalogue_plate: 12
+    part_id: oobb_part_organize_ribbon_reel_gridfinity_end_3x3
+    name: Gridfinity 3x3 - 100 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 5eb653dd34602195e61ac8ea887f16b6ecb1a190c73cfcb3b5c055a8de951c31
+    - 93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Plug plate
+      filament: 1
+    - name: Socket plate
+      filament: 1
+    - name: 100 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+makerworld:
+  design_type: Original
+  design_credits: OOBB by oomlout. Gridfinity by Zack Freedman, with dimensions from
+    willtree8's Gridfinity Design Reference at https://gridfinity.xyz/specification/.
+  assembly: Load four M3 nuts into each end of the core. Attach both end plates using
+    the matching four countersinks per face. Fit the removable drive on one side.
+    Remove the drive from the mating faces. Place Gridfinity reels plug-side down
+    and align the socket of the reel below.
+  hardware: Eight M3 hex nuts and eight M3 x 12 mm countersunk screws per reel.
+  description: Printable ribbon reels with 25, 50, 75 or 100 mm winding space. Choose
+    the original OOBB cap or matching 2x2 and 3x3 Gridfinity end plates. Each named
+    build plate makes one reel and its removable four-peg drive. Each Gridfinity size
+    includes both plates in one file. A 1 mm ribbon web carries the feet or a full-depth
+    4.65 mm socket profile. The ribbon entry opens through the outer lip. Inner grid
+    ribs stop at the central 45 mm OOBB square. A 5 mm diamond mouth guides ribbon
+    into the slit. Fit has been checked in CAD. Print the corner and gear-seat gauges
+    to check your machine.
+  cover_image: output/main/cover.png
+  additional_images:
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr_presentation.png
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr_presentation.png
+  - design_stages/2x2/corner_fit.png
+  assembly_guides:
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/assembly_instructions.pdf
+  - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/assembly/assembly_instructions.pdf
+  model_name: OOBB ribbon reels
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 4
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: 0.20mm Standard @BBL X1C
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 15%
+    infill_pattern: grid
+    supports_enabled: true
+    support_type: tree(auto)
+  material: PLA
+  print_profiles:
+  - file: working.3mf
+    name: OOBB ribbon reels · 1–9
+    description: Catalogue plates 1–9. PLA, 0.2 mm layers, 2 walls and 15% grid infill.
+  - file: working_2.3mf
+    name: OOBB ribbon reels · 10–12
+    description: Catalogue plates 10–12. PLA, 0.2 mm layers, 2 walls and 15% grid
+      infill.
+format: oobb-print-projects-v1
+scope: catalogue
+template: source_file/print_profiles/default.3mf
+template_sha256: 0707705d6e17b954661f1f91c1c612344d168366a948b979363914945abf15fe
+slice_validation:
+- file: working.3mf
+  sha256: e26c270171ab43399476f7366a6b4a38e20a9d070cfe670c473b5215906887e1
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 14057857
+    warnings: ''
+  - plate: 2
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 16023492
+    warnings: ''
+  - plate: 3
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 17436330
+    warnings: ''
+  - plate: 4
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 18770853
+    warnings: ''
+  - plate: 5
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 7862887
+    warnings: ''
+  - plate: 6
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 9829850
+    warnings: ''
+  - plate: 7
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 11241871
+    warnings: ''
+  - plate: 8
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 12576095
+    warnings: ''
+  - plate: 9
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 9684508
+    warnings: ''
+- file: working_2.3mf
+  sha256: 9d389e86dc8d62d9662cd34d7463ae2d8521b19b35ca2ab37acc4ca8a66dbb7f
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 11647467
+    warnings: ''
+  - plate: 2
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 13058594
+    warnings: ''
+  - plate: 3
+    objects: 4
+    filament_changes: 33
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 14395238
+    warnings: ''

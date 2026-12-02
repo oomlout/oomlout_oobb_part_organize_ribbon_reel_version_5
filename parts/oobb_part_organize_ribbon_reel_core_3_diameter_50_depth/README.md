@@ -298,6 +298,20 @@ url_chat: ''
 
 </details>
 
+<!-- oobb-print-projects:start -->
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | 50 mm winding core | 1 | Print one piece in black PLA. |
+
+[Plate details (YAML)](plates.yaml)
+<!-- oobb-print-projects:end -->
+
 ## Assembly
 
 [Open the reel assembly guide](../oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/#assembly).

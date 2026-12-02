@@ -1,0 +1,54 @@
+project: Drive gear
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 484925ede0a72798514e6659823df884f9def3500936a055139fecc0c2dd66c9
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
+    name: Drive gear
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 1
+    notes: Print one piece in black PLA.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 4
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: 0.20mm Standard @BBL X1C
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 15%
+    infill_pattern: grid
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 0707705d6e17b954661f1f91c1c612344d168366a948b979363914945abf15fe
+slice_validation:
+- file: working.3mf
+  sha256: 484925ede0a72798514e6659823df884f9def3500936a055139fecc0c2dd66c9
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 4
+    gcode_bytes: 2252416
+    warnings: ''

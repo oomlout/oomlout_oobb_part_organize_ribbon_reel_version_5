@@ -6,7 +6,7 @@ assembly: Load four M3 nuts into each end of the core. Attach both end plates us
 hardware: Eight M3 hex nuts and eight M3 x 12 mm countersunk screws per reel.
 description: Printable ribbon reels with 25, 50, 75 or 100 mm winding space. Choose the original OOBB cap or matching 2x2 and 3x3 Gridfinity end plates. Each named build plate makes one reel and its removable four-peg drive. Each Gridfinity size includes both plates in one file. A 1 mm ribbon web carries the feet or a full-depth 4.65 mm socket profile. The ribbon entry opens through the outer lip. Inner grid ribs stop at the central 45 mm OOBB square. A 5 mm diamond mouth guides ribbon into the slit. Fit has been checked in CAD. Print the corner and gear-seat gauges to check your machine.
 
-cover_image: output/project_summary/cover.png
+cover_image: output/main/cover.png
 additional_images:
   - parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr_presentation.png
   - parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/3dpr_presentation.png

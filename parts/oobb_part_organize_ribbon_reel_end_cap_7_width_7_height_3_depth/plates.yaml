@@ -1,0 +1,166 @@
+project: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 4
+files:
+- file: working.3mf
+  sha256: a55bdf18940492da07bc8d5ba2d86f0278eef51b6016d91ca72bf5852594baaf
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 25 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 25 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 50 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - f174b366cea6fbba97f7c4c576c63802e2f6fbc99821e29f946a6fcc419469fc
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 50 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 75 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - 0fda271156b3fbe1209a5bad88db40c0d444c1449c18f59b50d2843f08ba203a
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 75 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+    name: OOBB 7x7 - 100 mm ribbon space
+    source_stls:
+    - parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl
+    - parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl
+    source_sha256:
+    - 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+    - 93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab
+    - 0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b
+    objects:
+    - name: End cap A
+      filament: 1
+    - name: End cap B
+      filament: 1
+    - name: 100 mm winding core
+      filament: 4
+    - name: Drive gear
+      filament: 4
+    printed_pieces: 4
+    notes: Print teal ends and black core and drive. Prime tower is off to fit the
+      large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 4
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: 0.20mm Standard @BBL X1C
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 15%
+    infill_pattern: grid
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 0707705d6e17b954661f1f91c1c612344d168366a948b979363914945abf15fe
+slice_validation:
+- file: working.3mf
+  sha256: a55bdf18940492da07bc8d5ba2d86f0278eef51b6016d91ca72bf5852594baaf
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 14057254
+    warnings: ''
+  - plate: 2
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 16022265
+    warnings: ''
+  - plate: 3
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 17437243
+    warnings: ''
+  - plate: 4
+    objects: 4
+    filament_changes: 15
+    filament_slots:
+    - 1
+    - 4
+    gcode_bytes: 18770974
+    warnings: ''

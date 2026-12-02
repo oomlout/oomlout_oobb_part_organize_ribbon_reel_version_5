@@ -281,13 +281,30 @@ web: 1.0
 
 </details>
 
+<!-- oobb-print-projects:start -->
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | Gridfinity 3x3 - 25 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+| 2 | Gridfinity 3x3 - 50 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+| 3 | Gridfinity 3x3 - 75 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+| 4 | Gridfinity 3x3 - 100 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+
+[Plate details (YAML)](plates.yaml)
+<!-- oobb-print-projects:end -->
+
 ## Assembly
 
 Print the [paired STL](3dpr.stl) once. The plug is on the left and the socket is on the right. The 1 mm ribbon web carries 4.75 mm plug feet or a socket with a 4.65 mm mating profile. The 5 mm diamond mouth leads into a 1.5 mm slit through the socket lip. The central 45 mm square is free of grid ribs. Four 6.5 mm bores on 30 mm centres surround the 17 mm shaft hole. Each plate takes four M3 core screws through its outward face. The socket has local screw lands and the plug heads sit 2.5 mm below the foot tips. Lift the drive off the mating faces before stacking. [Fit trials and measured checks](../../design_stages/3x3/)
 
 Eight [M3 hex nuts](https://oom.lt/a/3vb5b) and eight [M3 × 12 countersunk screws](https://oom.lt/a/1qf1u) per reel.
 
-[Offline page viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
+[Hosted page viewer](https://oomlout.github.io/oomlout_oobb_part_organize_ribbon_reel_version_5/parts/oobb_part_organize_ribbon_reel_gridfinity_end_3x3/assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
 
 1. Slide four M3 hex nuts into each end of the core.
 

@@ -159,7 +159,7 @@
     "summary_view": "book_cover",
     "signature_pages": 4,
     "viewer_layout": "a4-landscape-four-step",
-    "viewer_start": "page-04"
+    "viewer_start": "page-01"
   },
   "summary_inventory": {
     "printed": [

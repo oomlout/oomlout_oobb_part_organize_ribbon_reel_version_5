@@ -27,7 +27,8 @@ def readmes():
         link = relative(ROOT,folder)
         name = family(n)
         guide = "assembly/assembly_instructions"
-        rows.append(f"| [![{name} reel]({link}/assembly/thumbnail.png)]({link}/) | [{name}]({link}/) | {n*42-.5 if n else 104:g} mm square | [Offline HTML]({link}/{guide}.html) | [PDF]({link}/{guide}.pdf) |")
+        hosted = f"https://oomlout.github.io/oomlout_oobb_part_organize_ribbon_reel_version_5/{link}/{guide}.html"
+        rows.append(f"| [![{name} reel]({link}/assembly/thumbnail.png)]({link}/) | [{name}]({link}/) | {n*42-.5 if n else 104:g} mm square | [Hosted HTML]({hosted}) | [PDF]({link}/{guide}.pdf) |")
         from PIL import Image
         im = Image.open(folder/"assembly/render/raw/book_cover.png").convert("RGBA")
         im.thumbnail((240,240))
@@ -44,7 +45,7 @@ def readmes():
                    f"The central 45 mm square is free of grid ribs. Four 6.5 mm bores on 30 mm centres surround the 17 mm shaft hole. Each plate takes four M3 core screws through its outward face. The socket has local screw lands and the plug heads sit 2.5 mm below the foot tips. Lift the drive off the mating faces before stacking. "
                    f"[Fit trials and measured checks](../../design_stages/{n}x{n}/)")
         index[folder.name] = (fit+"\n\n"+hardware+"\n\n"
-            +f"[Offline page viewer]({guide}.html) · [Printable booklet]({guide}.pdf)\n\n"+"\n\n".join(sequence))
+            +f"[Hosted page viewer]({hosted}) · [Printable booklet]({guide}.pdf)\n\n"+"\n\n".join(sequence))
     for identifier,label in LABELS.items():
         folder = ROOT/"parts"/identifier
         data = yaml.safe_load((folder/"working.yaml").read_text(encoding="utf-8"))
@@ -105,21 +106,27 @@ AI-generated CAD images and instructions. Errors possible. Physical fit has yet 
 
 ## Print and fit
 
-[Download the named Bambu Studio plates](output/project_summary/) or [print a small interface trial](design_stages/). Each build plate contains a complete reel and one drive. The core length is the distance between the two ribbon faces. Allow winding clearance when choosing a core for ribbon of exactly that width. Each Gridfinity size has one paired STL and one OpenSCAD file. The plug and socket print side by side on their 1 mm ribbon webs. The diamond ribbon entry cuts through the socket lip, and the grid ribs stop at the central 45 mm square. Remove the drive from the mating faces before stacking.
+[Download the named Bambu Studio plates](output/main/) or [print a small interface trial](design_stages/). Each build plate contains a complete reel and one drive. The core length is the distance between the two ribbon faces. Allow winding clearance when choosing a core for ribbon of exactly that width. Each Gridfinity size has one paired STL and one OpenSCAD file. The plug and socket print side by side on their 1 mm ribbon webs. The diamond ribbon entry cuts through the socket lip, and the grid ribs stop at the central 45 mm square. Remove the drive from the mating faces before stacking.
 
 """
     write_generated(ROOT/"README.md",title+f"[Browse printable parts]({relative(ROOT,discovery)}/) · [Regenerate the files](CAD_BUILDING.md#ribbon-reel-release)\n\n## Assembly\n\nEach guide illustrates the 25 mm core and covers all four winding widths.\n\n| Reel | Version | Footprint | Assembly viewer | Booklet |\n| --- | --- | --- | --- | --- |\n"+"\n".join(rows))
+
+    main_index = ROOT / "output/main/plates.yaml"
+    if main_index.is_file():
+        import sys
+        sys.path.insert(0, str(ROOT / "components/print_profiles"))
+        from print_project_readmes import update_print_links
+        update_print_links(ROOT, [*ROOT.glob("parts/*/plates.yaml"), main_index])
 
 
 def main():
     import working_fit
     import working_reel_presentation
-    import working_project_summary
+    import working_3mf
     working_fit.main()
     working_reel_presentation.main()
     readmes()
-    working_project_summary.build()
-    working_project_summary.slice_profiles()
+    working_3mf.main(slice_profiles=True)
 
 
 if __name__ == "__main__":

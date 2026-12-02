@@ -320,13 +320,30 @@ width: 7
 
 </details>
 
+<!-- oobb-print-projects:start -->
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | OOBB 7x7 - 25 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+| 2 | OOBB 7x7 - 50 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+| 3 | OOBB 7x7 - 75 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+| 4 | OOBB 7x7 - 100 mm ribbon space | 4 | Print teal ends and black core and drive. Prime tower is off to fit the large plates. Add eight M3 nuts and eight M3 x 12 countersunk screws. |
+
+[Plate details (YAML)](plates.yaml)
+<!-- oobb-print-projects:end -->
+
 ## Assembly
 
 
 
 Eight [M3 hex nuts](https://oom.lt/a/3vb5b) and eight [M3 × 12 countersunk screws](https://oom.lt/a/1qf1u) per reel.
 
-[Offline page viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
+[Hosted page viewer](https://oomlout.github.io/oomlout_oobb_part_organize_ribbon_reel_version_5/parts/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth/assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
 
 1. Slide four M3 hex nuts into each end of the core.
 

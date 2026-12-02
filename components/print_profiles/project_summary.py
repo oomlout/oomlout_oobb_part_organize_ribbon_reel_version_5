@@ -1,13 +1,14 @@
 """Write editable Bambu project summaries from ordered (plate name, printable pieces) pairs."""
 import io
+import hashlib
 import json
 import math
 import re
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 import numpy as np
 import yaml
@@ -25,6 +26,20 @@ class SummaryPlate:
     pieces: list
     source_stls: list[str]
     notes: str
+    filaments: list[int] = field(default_factory=list)
+    keep_layout: bool = False
+
+    def slots(self):
+        if self.filaments and len(self.filaments) != len(self.pieces):
+            raise ValueError(f"Supply one filament slot per piece on {self.name}")
+        return self.filaments or [1] * len(self.pieces)
+
+
+def member(name):
+    """Fixed member dates make rebuilds and YAML archive hashes repeatable."""
+    info = ZipInfo(name)
+    info.compress_type = ZIP_DEFLATED
+    return info
 
 
 def core(tag):
@@ -77,44 +92,69 @@ def arrange(pieces, bed, excluded, height):
                 break
         else:
             return lows
-    raise ValueError("The complete kit does not fit this bed")
+    raise ValueError("No clear row or column fits the complete plate")
 
 
 def xy(points):
     return np.array([list(map(float, point.split("x"))) for point in points])
 
 
-def makerworld_listing(root, template, title, volumes):
-    source = root / "working_makerworld.yaml"
-    listing = dict(category=None, license=None, design_type="Original", design_credits=None,
-                   original_model_url=None, assembly=None, hardware=None)
-    if source.is_file():
-        listing.update(yaml.safe_load(source.read_text(encoding="utf-8")) or {})
-    listing["category_browser_url"] = "https://makerworld.com/en/3d-models"
-    listing["category_list_url"] = "https://github.com/iamdjem/modelprep/blob/main/deploy/src/data/makerworld-categories.json"
-    listing["field_inputs"] = dict(
-        category="single_category_choice", license="license_permission_choices",
-        design_type="upload_type_choice", design_credits="description_text",
-        original_model_url="source_link_for_remix",
-        printer="3mf_profile", nozzle_diameter_mm="3mf_profile", material="3mf_profile",
-        print_settings="3mf_profile", profile_name="text", profile_description="text",
-        assembly="description_text", hardware="description_text",
-    )
-    listing["model_name"] = title
-    # write_summary copies these settings verbatim and assigns every printable to slot 1.
+def production_layout(pieces, bed, excluded, height):
+    """Keep a prearranged print STL together, including pieces nested in real openings."""
+    import shapely
+    bounds = np.array([mesh.bounds for _, mesh in pieces])
+    if np.any(abs(bounds[:, 0, 2]) > .01) or np.any(bounds[:, 1, 2] > height):
+        raise ValueError("Production pieces must fit the printer height and start on the bed")
+    lows, highs = bounds[:, 0, :2], bounds[:, 1, :2]
+    shift = (bed - highs.max(axis=0) - lows.min(axis=0)) / 2
+    if np.any(lows + shift < 3) or np.any(highs + shift > bed - 3):
+        raise ValueError("Source plate exceeds the printable bed margin")
+    outlines = {}
+    def outline(index):
+        if index not in outlines:
+            mesh = pieces[index][1]
+            triangles = mesh.triangles[mesh.face_normals[:, 2] > 1e-8, :, :2]
+            outlines[index] = shapely.union_all(shapely.polygons(triangles))
+        return outlines[index]
+    for i, (low, high) in enumerate(zip(lows, highs)):
+        if any(np.all(high + shift > a) and np.all(low + shift < b) for a, b in excluded):
+            raise ValueError(f"Piece enters the printer exclusion area: {pieces[i][0]}")
+        for j in range(i):
+            if np.all(high >= lows[j]) and np.all(highs[j] >= low) and outline(i).intersects(outline(j)):
+                raise ValueError(f"Overlapping print footprints: {pieces[i][0]} and {pieces[j][0]}")
+    return lows + shift
+
+
+def print_setup(template, volumes):
     with ZipFile(template) as archive:
         settings = json.loads(archive.read("Metadata/project_settings.config"))
-    listing["printer"] = settings["printer_model"]
-    listing["nozzle_diameter_mm"] = float(settings["nozzle_diameter"][0])
-    listing["material"] = settings["filament_type"][0]
-    listing["filament_preset"] = settings["filament_settings_id"][0]
-    listing["filament_colour"] = settings["filament_colour"][0]
-    listing["print_settings"] = dict(
+    slots = sorted({piece["filament"] for volume in volumes for row in volume["plates"]
+                    for piece in row["objects"]})
+    filaments = [dict(slot=i, material=settings["filament_type"][i-1],
+                      preset=settings["filament_settings_id"][i-1],
+                      colour=settings["filament_colour"][i-1]) for i in slots]
+    print_settings = dict(
         process=settings["print_settings_id"], build_plate=settings["curr_bed_type"],
         layer_height_mm=float(settings["layer_height"]), wall_loops=int(settings["wall_loops"]),
         infill_density=settings["sparse_infill_density"], infill_pattern=settings["sparse_infill_pattern"],
-        supports_enabled=str(settings["enable_support"]) == "1", support_type=settings.get("support_type"),
+        supports_enabled=str(settings["enable_support"]) == "1",
     )
+    if print_settings["supports_enabled"] and settings.get("support_type"):
+        print_settings["support_type"] = settings["support_type"]
+    return dict(printer=settings["printer_model"], nozzle_diameter_mm=float(settings["nozzle_diameter"][0]),
+                filaments=filaments, print_settings=print_settings)
+
+
+def makerworld_listing(root, setup, title, volumes):
+    source = root / "working_makerworld.yaml"
+    listing = dict(design_type="Original")
+    if source.is_file():
+        fields = yaml.safe_load(source.read_text(encoding="utf-8")) or {}
+        listing.update({key: value for key, value in fields.items() if value is not None and value != ""})
+    listing["model_name"] = title
+    listing.update(setup)
+    listing["material"] = ", ".join(dict.fromkeys(f["material"] for f in setup["filaments"]))
+    settings = setup["print_settings"]
     listing["print_profiles"] = []
     for volume in volumes:
         rows = volume["plates"]
@@ -123,16 +163,17 @@ def makerworld_listing(root, template, title, volumes):
         listing["print_profiles"].append(dict(
             file=volume["file"], name=f"{title} · {span}",
             description=f"Catalogue plate{'s' if len(rows) > 1 else ''} {span}. "
-                        f"{listing['material']}, {settings['layer_height']} mm layers, "
-                        f"{settings['wall_loops']} walls and {settings['sparse_infill_density']} "
-                        f"{settings['sparse_infill_pattern']} infill.",
+                        f"{listing['material']}, {settings['layer_height_mm']:g} mm layers, "
+                        f"{settings['wall_loops']} walls and {settings['infill_density']} "
+                        f"{settings['infill_pattern']} infill.",
         ))
     return listing
 
 
 def write_summary(*, plates, template, output, title):
     """Each piece is a (name, oriented single-body trimesh in millimetres) pair."""
-    names = [name for name, _ in plates]
+    plates = [p if isinstance(p, SummaryPlate) else SummaryPlate("", p[0], p[1], [], "") for p in plates]
+    names = [p.name for p in plates]
     if not names or len(set(names)) != len(names):
         raise ValueError("Expected distinct, nonempty plate inventory")
     with ZipFile(template) as source:
@@ -152,15 +193,17 @@ def write_summary(*, plates, template, output, title):
     build = ET.SubElement(model, core("build"))
     config = ET.Element("config")
     serial = 0
+    expected_geometry = {}
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         archive = Path(tmp) / "working.3mf"
         with ZipFile(archive, "w", ZIP_DEFLATED) as destination:
-            destination.writestr("[Content_Types].xml", '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="application/octet-stream"/><Default Extension="png" ContentType="image/png"/></Types>')
-            destination.writestr("_rels/.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="model" Target="/3D/3dmodel.model" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/><Relationship Id="thumb" Target="/Metadata/plate_1.png" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/></Relationships>')
-            destination.writestr("Metadata/project_settings.config", profile)
-            for i, (name, pieces) in enumerate(plates):
+            destination.writestr(member("[Content_Types].xml"), '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="application/octet-stream"/><Default Extension="png" ContentType="image/png"/></Types>')
+            destination.writestr(member("_rels/.rels"), '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="model" Target="/3D/3dmodel.model" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/><Relationship Id="thumb" Target="/Metadata/plate_1.png" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/></Relationships>')
+            destination.writestr(member("Metadata/project_settings.config"), profile)
+            for i, spec in enumerate(plates):
+                name, pieces = spec.name, spec.pieces
                 if not pieces:
                     raise ValueError(f"Empty plate: {name}")
                 plate = ET.SubElement(config, "plate")
@@ -170,43 +213,66 @@ def write_summary(*, plates, template, output, title):
                 image = Image.new("RGB", (400, 400), "#f1f1ed")
                 draw = ImageDraw.Draw(image)
                 origin = bed * 1.2 * np.array([i % columns, -(i // columns)])
-                for (label, mesh), low in zip(pieces, arrange(pieces, bed, excluded, height)):
-                    if not mesh.is_volume:
+                layout = production_layout if spec.keep_layout else arrange
+                for (label, mesh), low, slot in zip(pieces, layout(pieces, bed, excluded, height), spec.slots(), strict=True):
+                    if not 1 <= slot <= len(printer["filament_colour"]):
+                        raise ValueError(f"Unknown filament {slot} for {label}")
+                    if not mesh.is_volume or mesh.body_count != 1:
                         raise ValueError(f"Expected closed production mesh: {label}")
                     mesh = mesh.copy()
                     mesh.apply_translation(-mesh.bounds[0])
                     serial += 1
                     x, y = origin + low
+                    transform = f"1 0 0 0 1 0 0 0 1 {x:.8f} {y:.8f} 0"
                     add_printable_copy(serial=serial, name=label, mesh=geometry(mesh), resources=resources,
-                                       build=build, settings=config, plate=plate,
-                                       transform=f"1 0 0 0 1 0 0 0 1 {x:.8f} {y:.8f} 0")
+                                       build=build, settings=config, plate=plate, filament=slot,
+                                       transform=transform)
+                    expected_geometry[str(2*serial)] = mesh.extents, transform
                     points = (mesh.triangles[mesh.face_normals[:, 2] > 0.001, :, :2] + low) * (400 / bed)
                     points[:, :, 1] = 400 - points[:, :, 1]
                     for triangle in points:
-                        draw.polygon(triangle.flatten().tolist(), fill=printer["filament_colour"][0][:7])
+                        draw.polygon(triangle.flatten().tolist(), fill=printer["filament_colour"][slot-1][:7])
                 buffer = io.BytesIO()
                 image.save(buffer, "PNG")
-                destination.writestr(thumbnail, buffer.getvalue())
-            with destination.open("3D/3dmodel.model", "w") as stream:
+                destination.writestr(member(thumbnail), buffer.getvalue())
+            with destination.open(member("3D/3dmodel.model"), "w") as stream:
                 ET.ElementTree(model).write(stream, encoding="utf-8", xml_declaration=True)
-            destination.writestr("Metadata/model_settings.config", ET.tostring(config, encoding="utf-8"))
+            destination.writestr(member("Metadata/model_settings.config"), ET.tostring(config, encoding="utf-8"))
         resources.clear()
-        validate_kit_archive(archive, count=serial)
+        checked = validate_kit_archive(archive, count=serial)
+        for oid, geom in checked.items():
+            coords = np.array([[float(v.get(axis)) for axis in "xyz"] for v in geom.find(core("vertices"))])
+            extent, _ = expected_geometry[oid]
+            if not np.allclose(coords.min(axis=0), 0, atol=1e-6) or not np.allclose(np.ptp(coords, axis=0), extent, rtol=0, atol=1e-6):
+                raise ValueError(f"Serialized mesh dimensions or origin changed for object {oid}")
+        checked.clear()
         with ZipFile(archive) as z:
-            if z.testzip() is not None:
+            if z.testzip() is not None or z.read("Metadata/project_settings.config") != profile:
                 raise ValueError("Archive CRC mismatch")
             actual = ET.fromstring(z.read("Metadata/model_settings.config"))
+            with z.open("3D/3dmodel.model") as xml_stream:
+                for _, item in ET.iterparse(xml_stream, events=("end",)):
+                    if item.tag == core("item") and item.get("transform") != expected_geometry[item.get("objectid")][1]:
+                        raise ValueError("Serialized plate transform differs from the production layout")
+                    item.clear()
             inventory = [(p.find("metadata[@key='plater_name']").get("value"), len(p.findall("model_instance"))) for p in actual.findall("plate")]
-            if inventory != [(name, len(pieces)) for name, pieces in plates]:
+            if inventory != [(spec.name, len(spec.pieces)) for spec in plates]:
                 raise ValueError("Plate inventory differs from source")
+            objects = {o.get("id"): (o.find("metadata[@key='name']").get("value"),
+                                      int(o.find("metadata[@key='extruder']").get("value")))
+                       for o in actual.findall("object")}
+            for plate_node, spec in zip(actual.findall("plate"), plates, strict=True):
+                saved = [objects[n.get("value")] for n in plate_node.findall("model_instance/metadata[@key='object_id']")]
+                if saved != [(piece[0], slot) for piece, slot in zip(spec.pieces, spec.slots(), strict=True)]:
+                    raise ValueError(f"Saved object names or filament assignments differ on {spec.name}")
         archive.replace(output)
     print(f"{output}: {len(plates)} plates, {serial} editable pieces", flush=True)
 
 
-def publish_summary(*, plates, template, folder, title, repo_root):
+def publish_summary(*, plates, template, title, repo_root, folder=None, include_listing=True):
     """Write numbered nine-plate projects and their source inventory."""
-    folder = Path(folder)
     root = Path(repo_root).resolve()
+    folder = root / "output/main" if folder is None else Path(folder)
     if not plates or len({p.name for p in plates}) != len(plates):
         raise ValueError("Supply a nonempty catalogue with unique plate names")
     folder.mkdir(parents=True, exist_ok=True)
@@ -229,16 +295,32 @@ def publish_summary(*, plates, template, folder, title, repo_root):
                     raise ValueError(f"No source STLs for {plate.name}")
                 rows.append(dict(plate=local, catalogue_plate=start + local,
                                  part_id=plate.part_id, name=plate.name, source_stls=paths,
+                                 source_sha256=[hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths],
+                                 objects=[dict(name=name, filament=slot) for (name, _), slot
+                                          in zip(plate.pieces, plate.slots(), strict=True)],
                                  printed_pieces=len(plate.pieces), notes=plate.notes))
-            write_summary(plates=[(p.name, p.pieces) for p in batch], template=template,
+            write_summary(plates=batch, template=template,
                           title=f"{title} ({number} of {math.ceil(len(plates) / PLATES_PER_FILE)})",
                           output=stage / filename)
-            volumes.append(dict(file=filename, plates=rows))
+            volumes.append(dict(file=filename, sha256=hashlib.sha256((stage/filename).read_bytes()).hexdigest(), plates=rows))
         index = dict(project=title, source_paths_relative_to="repository root",
                      max_plates_per_file=PLATES_PER_FILE, total_plates=len(plates), files=volumes)
-        index["makerworld"] = makerworld_listing(root, template, title, volumes)
+        setup = print_setup(template, volumes)
+        if include_listing:
+            index["makerworld"] = makerworld_listing(root, setup, title, volumes)
+        else:
+            index["print_setup"] = setup
         index_file = stage / "plates.yaml"
         index_file.write_text(yaml.safe_dump(index, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        if folder.resolve() == root / "output/main":
+            from print_project_readmes import catalogue_readme
+
+            readme = folder / "README.md"
+            existing = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+            rendered = stage / readme.name
+            rendered.write_text(catalogue_readme(index, folder=folder, repo_root=root, existing=existing),
+                                encoding="utf-8", newline="\n")
+            rendered.replace(readme)
         expected = {volume["file"] for volume in volumes}
         for name in sorted(expected):
             (stage / name).replace(folder / name)

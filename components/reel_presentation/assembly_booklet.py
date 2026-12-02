@@ -67,7 +67,7 @@ def publish(**kwargs):
     margin, gutter = style["margin_mm"]*mm, style["gutter_mm"]*mm
     per_page = style["columns"]*style["rows"]
     plan = page_plan(step_count=len(data["steps"]), steps_per_page=per_page, signature_pages=book["signature_pages"], summary_step=book["summary_step"])
-    book["viewer_start"] = next(f"page-{i:02d}" for i, p in enumerate(plan, 1) if p["kind"] == "instructions")
+    book["viewer_start"] = "page-01"
     groups = inventory_groups(data=data)
     data["summary_inventory"] = groups
     data["book_pages"] = plan

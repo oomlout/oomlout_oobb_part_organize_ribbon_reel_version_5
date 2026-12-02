@@ -1,4 +1,6 @@
-# Ribbon reel print profiles
+# Earlier ribbon reel print profiles
+
+The current combined collection and plate descriptions are in [output/main](../main/). These earlier files are retained as a reference.
 
 Each named P1S plate contains two end plates, a winding core and one removable drive. Select the reel and winding width in Bambu Studio.
 

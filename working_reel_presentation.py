@@ -89,7 +89,7 @@ def plan_views():
             top.append(instance(pieces["screw"][0],"steel",(x,y,25+top_head),(180,0,0)))
         stage2 = [pieces["core"],*nuts,pieces["plug"],*bottom]
         stage3 = [*stage2,pieces["socket"],*top]
-        view(folder/"step_01.png",[pieces["core"],*loose])
+        view(folder/"step_01.png",[pieces["core"],*nuts])
         view(folder/"step_02.png",stage2,(1.1,-1.7,-1.2))
         view(folder/"step_03.png",stage3)
         view(folder/"step_04.png",[*stage3,pieces["gear"]])
@@ -183,7 +183,7 @@ def book(n):
                     logo_svg="source_file/oomlout_logo_unshaded_original.svg",logo_symbol_subpaths=3,
                     project_url=URL,project_name=family(n)+" ribbon reel",details_title="Assembly and fit",
                     details=details,summary_title="Printed parts",hardware_title="Hardware",summary_step=True,
-                    summary_view="book_cover",signature_pages=4,viewer_layout="a4-landscape-four-step",viewer_start="page-03"))
+                    summary_view="book_cover",signature_pages=4,viewer_layout="a4-landscape-four-step",viewer_start="page-01"))
     with (folder/"parts.csv").open("w",encoding="utf-8",newline="") as file:
         writer=csv.writer(file)
         writer.writerow(["part","quantity","identity","hardware_url"])
@@ -197,7 +197,7 @@ def book(n):
 def listing_cover():
     sys.path.insert(0,str(BASE/"presentation/scripts"))
     from catalogue import font
-    folder = ROOT/"output/project_summary"
+    folder = ROOT/"output/main"
     folder.mkdir(parents=True,exist_ok=True)
     page = Image.new("RGB",(1600,1200),"#f6f4ef")
     pen = ImageDraw.Draw(page)

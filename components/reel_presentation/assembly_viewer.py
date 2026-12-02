@@ -32,7 +32,7 @@ def publish(**kwargs):
             elif kind == 'summary':
                 label = 'Completed assembly'
             else:
-                label = {'cover':'Cover', 'details':'Project details', 'parts':'Parts list', 'back':'Back cover', 'spacer':'Blank page'}[kind]
+                label = {'cover':'Cover', 'details':'Project details', 'parts':'Parts', 'back':'Back cover', 'spacer':spec.get('title', '')}[kind]
             image = output/'pages'/f'page_{index:02d}.png'
             images[key] = 'data:image/png;base64,' + base64.b64encode(image.read_bytes()).decode('ascii')
             links = []

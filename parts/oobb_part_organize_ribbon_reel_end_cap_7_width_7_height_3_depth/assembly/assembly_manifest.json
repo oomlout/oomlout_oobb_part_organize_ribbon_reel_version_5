@@ -157,7 +157,7 @@
     "summary_view": "book_cover",
     "signature_pages": 4,
     "viewer_layout": "a4-landscape-four-step",
-    "viewer_start": "page-03"
+    "viewer_start": "page-04"
   },
   "summary_inventory": {
     "printed": [
@@ -215,6 +215,9 @@
       "kind": "details"
     },
     {
+      "kind": "parts"
+    },
+    {
       "kind": "instructions",
       "group": 0
     },
@@ -223,13 +226,14 @@
       "number": 5
     },
     {
-      "kind": "spacer"
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
     },
     {
-      "kind": "spacer"
-    },
-    {
-      "kind": "parts"
+      "kind": "spacer",
+      "title": "Sketches",
+      "ruling": "dots"
     },
     {
       "kind": "back"

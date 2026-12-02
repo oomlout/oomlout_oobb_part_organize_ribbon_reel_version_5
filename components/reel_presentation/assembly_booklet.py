@@ -18,20 +18,8 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
 
-def page_plan(**kwargs):
-    kwargs = copy.deepcopy(kwargs)
-    kwargs.setdefault("steps_per_page", 4)
-    kwargs.setdefault("signature_pages", 4)
-    kwargs.setdefault("summary_step", True)
-    instruction_pages = math.ceil(kwargs["step_count"]/kwargs["steps_per_page"])
-    pages = [{"kind": "cover"}, {"kind": "details"}]
-    pages.extend({"kind": "instructions", "group": i} for i in range(instruction_pages))
-    if kwargs["summary_step"]:
-        pages.append({"kind": "summary", "number": kwargs["step_count"]+1})
-    padding = (-(len(pages)+2)) % kwargs["signature_pages"]
-    pages.extend({"kind": "spacer"} for _ in range(padding))
-    pages.extend([{"kind": "parts"}, {"kind": "back"}])
-    return pages
+from .assembly_book_pages import page_plan
+from .assembly_book_sheets import draw_parts_page, draw_workshop_page
 
 
 def fonts():
@@ -79,12 +67,13 @@ def publish(**kwargs):
     margin, gutter = style["margin_mm"]*mm, style["gutter_mm"]*mm
     per_page = style["columns"]*style["rows"]
     plan = page_plan(step_count=len(data["steps"]), steps_per_page=per_page, signature_pages=book["signature_pages"], summary_step=book["summary_step"])
+    book["viewer_start"] = next(f"page-{i:02d}" for i, p in enumerate(plan, 1) if p["kind"] == "instructions")
     groups = inventory_groups(data=data)
     data["summary_inventory"] = groups
     data["book_pages"] = plan
     data["printed_piece_count"] = sum(data["parts"][key]["quantity"] for key in data["printed_keys"])
     (output/"assembly_manifest.json").write_text(json.dumps(data, indent=2))
-    pdf = canvas.Canvas(str(output/"assembly_instructions.pdf"), pagesize=(page_w, page_h), pageCompression=1)
+    pdf = canvas.Canvas(str(output/"assembly_instructions.pdf"), pagesize=(page_w, page_h), pageCompression=1, invariant=True)
     pdf.setTitle(data["configuration_title"]+" - assembly book")
     pdf.setAuthor("OOBB generated assembly instructions")
     pdf.setSubject("Landscape A4 pages in reading order; padded to a multiple of four")
@@ -226,32 +215,14 @@ def publish(**kwargs):
             pdf.drawString(margin+4*mm, page_h-margin-11*mm, str(page["number"]))
             picture(book["summary_view"], 29*mm, 16*mm, page_w-58*mm, page_h-40*mm)
         elif kind == "parts":
-            for group_index, (group, title) in enumerate([
-                ("printed", book["summary_title"]),
-                ("hardware", book["hardware_title"]),
-            ]):
-                box_x = margin+group_index*(card_w+gutter)
-                box_y, box_h = margin, page_h-2*margin
-                border(box_x, box_y, card_w, box_h, main=False)
-                text(title, box_x+6*mm, page_h-margin-5*mm, card_w-12*mm, 10*mm, 15, medium)
-                columns = 3
-                cell_w = (card_w-8*mm)/columns
-                row_h = 35*mm
-                for index, part in enumerate(groups[group]):
-                    x = box_x+4*mm+(index%columns)*cell_w
-                    top = page_h-margin-22*mm-(index//columns)*row_h
-                    if top-row_h < box_y:
-                        raise ValueError("Parts inventory exceeds its box")
-                    thumb = picture("part_"+part["key"], x+2*mm, top-17*mm, cell_w-4*mm, 16*mm)
-                    quantity(part["quantity"], thumb[0]+thumb[2]+style["quantity_shift_mm"]*mm, thumb[1]+.3*mm)
-                    name_top = top-18*mm
-                    used = text(part["name"], x+2*mm, name_top, cell_w-4*mm, 8*mm, 7, medium)
-                    part_url(part, x+2*mm, name_top-used-.65*mm-style["font_code_pt"]*.75)
+            draw_parts_page(pdf, data=data, raw=kwargs.get("raw", output / "render/raw"))
+        elif kind == "spacer":
+            draw_workshop_page(pdf, data=data, page=page)
         elif kind == "back":
             border(10*mm, 10*mm, page_w-20*mm, page_h-20*mm)
             logo(page_w/2-24*mm, page_h/2-24*mm, 48*mm, 48*mm)
         else:
-            assert kind == "spacer"  # Intentionally completely blank.
+            raise ValueError(f"Unknown booklet page: {kind}")
         pdf.showPage()
     pdf.save()
     return measured_boxes
@@ -267,8 +238,8 @@ def review_outputs(**kwargs):
     cards_dir.mkdir(exist_ok=True)
     pdf = fitz.open(output/"assembly_instructions.pdf")
     assert len(pdf) == len(plan) and len(pdf) % data["book"]["signature_pages"] == 0
-    assert [p["kind"] for p in plan[:2]] == ["cover", "details"]
-    assert plan[-2]["kind"] == "parts" and plan[-1]["kind"] == "back"
+    assert [p["kind"] for p in plan[:4]] == ["cover", "details", "parts", "instructions"]
+    assert plan[-1]["kind"] == "back"
     card_w, card_h = panel_geometry(style)
     per_page = style["columns"]*style["rows"]
     all_instruction_text, thumbnails = "", []
@@ -281,7 +252,7 @@ def review_outputs(**kwargs):
             all_instruction_text += content
             assert "x1\n" not in content
         if spec["kind"] == "spacer":
-            assert not content.strip() and not page.get_images() and not page.get_drawings()
+            assert spec["title"] in content and page.get_drawings()
         for block in page.get_text("dict")["blocks"]:
             for line in block.get("lines", []):
                 for span in line["spans"]:
@@ -329,14 +300,14 @@ def review_outputs(**kwargs):
         "paper_mm": style["page_mm"],
         "panels_per_instruction_page": per_page,
         "page_roles": [p["kind"] for p in plan],
-        "parts_summary_page": len(plan)-1,
+        "parts_summary_page": next(i for i, p in enumerate(plan, 1) if p["kind"] == "parts"),
         "printed_parts_in_summary": data["printed_piece_count"],
         "hardware_items_in_summary": sum(part["quantity"] for part in data["summary_inventory"]["hardware"]),
         "summary_step": len(data["steps"])+1 if data["book"]["summary_step"] else None,
         "page_order": "Reader order; signature padded. Apply booklet imposition only at print time.",
         "physical_items": data["physical_item_count"],
         "quantity_audit": "Every physical item introduced once; singleton multipliers hidden; printed and hardware summary reconciled to production inventory; identical hardware roles combined",
-        "layout_checks": "Text fits; only black typography; compact URL code/prefix hierarchy; no instruction prose or arrows; blank spacer has no marks",
+        "layout_checks": "Text fits; only black typography; compact URL code/prefix hierarchy; no instruction prose or arrows; Parts precedes step 1 and signature padding is ruled or dotted",
         "physical_validation": "Not physically assembled or load tested",
         "pdf_sha256": hashlib.sha256((output/"assembly_instructions.pdf").read_bytes()).hexdigest(),
     }

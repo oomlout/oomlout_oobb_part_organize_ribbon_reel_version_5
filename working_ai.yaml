@@ -1,6 +1,7 @@
 # Edit descriptions and links here. Dimensions belong in the design records.
 # Project paths start at the root. Part and AI links start at parts/<full-id>/.
 project:
+  guide_site: https://oomlout.github.io/oomlout_oobb_part_organize_ribbon_reel_version_5/
   title: OOBB ribbon reels
   featured: oobb_part_organize_ribbon_reel_core_3_diameter_50_depth
   purpose: Select a core by ribbon width, then choose the end pieces that fit your storage system.

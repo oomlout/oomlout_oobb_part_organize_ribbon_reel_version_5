@@ -1,36 +1,6 @@
 {
   "home": "README.md",
-  "id": "oobb_part_organize_ribbon_reel_core_3_diameter_50_depth",
-  "example": "a ribbon reel on the bench",
-  "purpose": "Select a core by ribbon width, then choose the end pieces that fit your storage system.",
-  "caption": "Two perforated end caps hold a roll on a 50 mm winding core. The striped ribbon shows the winding direction.",
-  "check": "Measure the widest point of the roll. The example core is 44 mm across and leaves 50 mm between the ends.",
-  "verify": "Check the core depth and the mating features on the selected ends. Verify that the ribbon clears both sides when wound.",
-  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
-  "source": "After editing the definition, run this in the project Python environment. A selected build can also refresh shared outputs.\n\n~~~python\nfrom action_make_all import main\nmain(filter='{id}')\n~~~",
-  "photo": "",
-  "photo_path": null,
-  "links": [
-    [
-      "parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/",
-      "Example design"
-    ],
-    [
-      "parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/working.3mf",
-      "Print project"
-    ],
-    [
-      "parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl",
-      "Print layout"
-    ],
-    [
-      "navigation_oobb/",
-      "Browse sizes"
-    ]
-  ],
   "mode": "design",
-  "image": "showcase/in-use.jpg",
-  "scene": "showcase/workshop.blend",
   "render": [
     "blender",
     "-b",
@@ -43,7 +13,6 @@
     "-P",
     "showcase/studio.py"
   ],
-  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.",
   "extra": [],
   "exclude": []
 }

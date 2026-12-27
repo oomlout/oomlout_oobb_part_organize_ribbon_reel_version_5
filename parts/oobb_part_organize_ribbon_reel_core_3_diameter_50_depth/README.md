@@ -2,6 +2,10 @@
 # 50 mm ribbon core
 
 <!-- workshop:start -->
+[Print project](working.3mf) · [Print layout](3dpr.stl)
+
+**Before you print** — Measure the widest point of the roll. The example core is 44 mm across and leaves 50 mm between the ends.
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

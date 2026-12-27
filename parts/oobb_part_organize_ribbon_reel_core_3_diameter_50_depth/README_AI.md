@@ -40,7 +40,7 @@ from action_make_all import main
 main(filter='oobb_part_organize_ribbon_reel_core_3_diameter_50_depth')
 ~~~
 
-**Check the result** — Check the core depth and the mating features on the selected ends. Verify that the ribbon clears both sides when wound.
+**Check the result** — Check the core depth and the mating features on the selected ends. Verify that the ribbon clears both sides when wound. Measure the widest point of the roll. The example core is 44 mm across and leaves 50 mm between the ends.
 
 [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [First of 1 indexed pieces](part_1/)
 <!-- workshop:end -->

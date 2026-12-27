@@ -1,4 +1,393 @@
 {
+  "kits": [
+    {
+      "plate": 1,
+      "depth_mm": 25,
+      "prints": {
+        "plug": {
+          "key": "plug",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "name": "Plug end plate",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "3ick1r_1",
+          "short_url": "https://oom.lt/a/3ick1r_1",
+          "short_label": "oom.lt/a/3ick1r_1",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_1",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_1",
+            "md5": "https://oom.lt/md5/59f311_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "step": 2,
+          "stl_sha256": "fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0"
+        },
+        "socket": {
+          "key": "socket",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "name": "Socket end plate",
+          "quantity": 1,
+          "index": 2,
+          "md5_6_alpha": "3ick1r_2",
+          "short_url": "https://oom.lt/a/3ick1r_2",
+          "short_label": "oom.lt/a/3ick1r_2",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_2",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_2",
+            "md5": "https://oom.lt/md5/59f311_2",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_2"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "step": 3,
+          "stl_sha256": "a9500b33adfd49cf4e5d7afa9e1e35da0d1dc5ce653c0e751dc7de0094c60c7a"
+        },
+        "core": {
+          "key": "core",
+          "id": "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/part_1",
+          "name": "25 mm ribbon core",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "7fwu6a_1",
+          "short_url": "https://oom.lt/a/7fwu6a_1",
+          "short_label": "oom.lt/a/7fwu6a_1",
+          "links": {
+            "a": "https://oom.lt/a/7fwu6a_1",
+            "bip": "https://oom.lt/bip/salt_subject_mad_such_1",
+            "md5": "https://oom.lt/md5/bebafe_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/part_1",
+          "step": 1,
+          "stl_sha256": "d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b"
+        },
+        "gear": {
+          "key": "gear",
+          "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "name": "Four-peg drive",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "9dhn9b_1",
+          "short_url": "https://oom.lt/a/9dhn9b_1",
+          "short_label": "oom.lt/a/9dhn9b_1",
+          "links": {
+            "a": "https://oom.lt/a/9dhn9b_1",
+            "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+            "md5": "https://oom.lt/md5/f04395_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "step": 4,
+          "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
+        }
+      }
+    },
+    {
+      "plate": 2,
+      "depth_mm": 50,
+      "prints": {
+        "plug": {
+          "key": "plug",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "name": "Plug end plate",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "3ick1r_1",
+          "short_url": "https://oom.lt/a/3ick1r_1",
+          "short_label": "oom.lt/a/3ick1r_1",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_1",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_1",
+            "md5": "https://oom.lt/md5/59f311_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "step": 2,
+          "stl_sha256": "fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0"
+        },
+        "socket": {
+          "key": "socket",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "name": "Socket end plate",
+          "quantity": 1,
+          "index": 2,
+          "md5_6_alpha": "3ick1r_2",
+          "short_url": "https://oom.lt/a/3ick1r_2",
+          "short_label": "oom.lt/a/3ick1r_2",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_2",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_2",
+            "md5": "https://oom.lt/md5/59f311_2",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_2"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "step": 3,
+          "stl_sha256": "a9500b33adfd49cf4e5d7afa9e1e35da0d1dc5ce653c0e751dc7de0094c60c7a"
+        },
+        "core": {
+          "key": "core",
+          "id": "oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/part_1",
+          "name": "50 mm ribbon core",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "849fam_1",
+          "short_url": "https://oom.lt/a/849fam_1",
+          "short_label": "oom.lt/a/849fam_1",
+          "links": {
+            "a": "https://oom.lt/a/849fam_1",
+            "bip": "https://oom.lt/bip/source_mad_matrix_put_1",
+            "md5": "https://oom.lt/md5/d010b6_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/part_1",
+          "step": 1,
+          "stl_sha256": "f174b366cea6fbba97f7c4c576c63802e2f6fbc99821e29f946a6fcc419469fc"
+        },
+        "gear": {
+          "key": "gear",
+          "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "name": "Four-peg drive",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "9dhn9b_1",
+          "short_url": "https://oom.lt/a/9dhn9b_1",
+          "short_label": "oom.lt/a/9dhn9b_1",
+          "links": {
+            "a": "https://oom.lt/a/9dhn9b_1",
+            "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+            "md5": "https://oom.lt/md5/f04395_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "step": 4,
+          "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
+        }
+      }
+    },
+    {
+      "plate": 3,
+      "depth_mm": 75,
+      "prints": {
+        "plug": {
+          "key": "plug",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "name": "Plug end plate",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "3ick1r_1",
+          "short_url": "https://oom.lt/a/3ick1r_1",
+          "short_label": "oom.lt/a/3ick1r_1",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_1",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_1",
+            "md5": "https://oom.lt/md5/59f311_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "step": 2,
+          "stl_sha256": "fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0"
+        },
+        "socket": {
+          "key": "socket",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "name": "Socket end plate",
+          "quantity": 1,
+          "index": 2,
+          "md5_6_alpha": "3ick1r_2",
+          "short_url": "https://oom.lt/a/3ick1r_2",
+          "short_label": "oom.lt/a/3ick1r_2",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_2",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_2",
+            "md5": "https://oom.lt/md5/59f311_2",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_2"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "step": 3,
+          "stl_sha256": "a9500b33adfd49cf4e5d7afa9e1e35da0d1dc5ce653c0e751dc7de0094c60c7a"
+        },
+        "core": {
+          "key": "core",
+          "id": "oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/part_1",
+          "name": "75 mm ribbon core",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "6vl3rc_1",
+          "short_url": "https://oom.lt/a/6vl3rc_1",
+          "short_label": "oom.lt/a/6vl3rc_1",
+          "links": {
+            "a": "https://oom.lt/a/6vl3rc_1",
+            "bip": "https://oom.lt/bip/raccoon_believe_squeeze_there_1",
+            "md5": "https://oom.lt/md5/b04297_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/part_1",
+          "step": 1,
+          "stl_sha256": "0fda271156b3fbe1209a5bad88db40c0d444c1449c18f59b50d2843f08ba203a"
+        },
+        "gear": {
+          "key": "gear",
+          "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "name": "Four-peg drive",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "9dhn9b_1",
+          "short_url": "https://oom.lt/a/9dhn9b_1",
+          "short_label": "oom.lt/a/9dhn9b_1",
+          "links": {
+            "a": "https://oom.lt/a/9dhn9b_1",
+            "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+            "md5": "https://oom.lt/md5/f04395_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "step": 4,
+          "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
+        }
+      }
+    },
+    {
+      "plate": 4,
+      "depth_mm": 100,
+      "prints": {
+        "plug": {
+          "key": "plug",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "name": "Plug end plate",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "3ick1r_1",
+          "short_url": "https://oom.lt/a/3ick1r_1",
+          "short_label": "oom.lt/a/3ick1r_1",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_1",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_1",
+            "md5": "https://oom.lt/md5/59f311_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+          "step": 2,
+          "stl_sha256": "fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0"
+        },
+        "socket": {
+          "key": "socket",
+          "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "name": "Socket end plate",
+          "quantity": 1,
+          "index": 2,
+          "md5_6_alpha": "3ick1r_2",
+          "short_url": "https://oom.lt/a/3ick1r_2",
+          "short_label": "oom.lt/a/3ick1r_2",
+          "links": {
+            "a": "https://oom.lt/a/3ick1r_2",
+            "bip": "https://oom.lt/bip/fly_obtain_door_meat_2",
+            "md5": "https://oom.lt/md5/59f311_2",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_2"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+          "step": 3,
+          "stl_sha256": "a9500b33adfd49cf4e5d7afa9e1e35da0d1dc5ce653c0e751dc7de0094c60c7a"
+        },
+        "core": {
+          "key": "core",
+          "id": "oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/part_1",
+          "name": "100 mm ribbon core",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "5fc1co_1",
+          "short_url": "https://oom.lt/a/5fc1co_1",
+          "short_label": "oom.lt/a/5fc1co_1",
+          "links": {
+            "a": "https://oom.lt/a/5fc1co_1",
+            "bip": "https://oom.lt/bip/mention_laugh_awesome_onion_1",
+            "md5": "https://oom.lt/md5/8b0fb0_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/part_1",
+          "step": 1,
+          "stl_sha256": "93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab"
+        },
+        "gear": {
+          "key": "gear",
+          "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "name": "Four-peg drive",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "9dhn9b_1",
+          "short_url": "https://oom.lt/a/9dhn9b_1",
+          "short_label": "oom.lt/a/9dhn9b_1",
+          "links": {
+            "a": "https://oom.lt/a/9dhn9b_1",
+            "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+            "md5": "https://oom.lt/md5/f04395_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+          "step": 4,
+          "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
+        }
+      }
+    }
+  ],
+  "source_hashes": {
+    "working_populate.py": "61b252310d6d852a4afa809b61c9fc8a37b55bd62ce35b57cf2c1d9fd6bc7607",
+    "working_oomp_populate.py": "24413ed58a8343edc1ef91920046f3bfc143563577347936ca40fc5feaf94772",
+    "working_pieces.py": "3f7d62c0eb07fbcb78ef5d834761d83a972ce6d02869f93432ee5312c88d87cb",
+    "working_printed_pieces.py": "f328f641ec66866524e99db3796042ac84792d81d238743495af32ac6b2e7ed6",
+    "working_gridfinity.py": "79867e7cbe96d10de652c84de7ed6454140dbe4ec292bafe1d99a83d4aa634d7",
+    "working_reel_presentation.py": "44955685b5a31e064fbc7bbad3791dcdcffc0d21a7bcd0f878e753ffc1abebba",
+    "working_reel_release.py": "5604d21902b391db096e0748c72659941945cec59dae10907cf6727dd60e6770",
+    "working_project_summary.py": "1741f2807cb15c8b4047bda6dd539744a398469ac8a2ad872571ba7c090af3c9",
+    "oomp_labels.py": "5a30fbd4ab9be3597fb61661082be3aac1d9c2a879194afee2331295f8b3e5f1",
+    "bip_39_wordlist.txt": "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda",
+    "source_file/reel_hardware.scad": "d00013cebc355e05b6a57a501dfe2d966357aa550a7ca239b8b3a74779dbc9dd",
+    "source_file/oomlout_logo_unshaded_original.svg": "f4e85602791944376889a7337718986695f4ee0fd99dfd3bf0ae73445ebdc3ef",
+    "source_file/gridfinity_end.scad": "935e473a536b26490accec84fb471b4af390cb6dd7f8fcc61a66aeaf0bb12335",
+    "components/reel_presentation/assembly_book_pages.py": "27b88518d3952c0c49505f22e83b645fd7ea8444160a0385e039877f92ab9369",
+    "components/reel_presentation/assembly_book_sheets.py": "ff36d760000169882bcb188530487438b4a36861bfc907051a72f3f76759284b",
+    "components/reel_presentation/assembly_booklet.py": "fd4a5768f87aad5641f7a792d12f51b929180cfdb994a30913d506f95c856df7",
+    "components/reel_presentation/assembly_offline.py": "bcd02fa9fd5cc009bff9b0597f7c2c275eee419426af68500f744fcb3ecedbd5",
+    "components/reel_presentation/assembly_viewer.html": "c901ad727cf12e0691f873818adcc3b70d8ac20b7f3a9bbb575bd6f6ac8aa590",
+    "components/reel_presentation/assembly_viewer.py": "57c946e9e96999b60b893ae4d66773ebe26a90f8ed9268ed0241dbe5ca4e0310",
+    "components/reel_presentation/layout.py": "a4ac2fbeb5b24e2232f8367fa643d2cc77da080c2dbd3942b441848f3e740561",
+    "components/reel_presentation/render.py": "29f694a15d5dbd45f9c32f5a0313c4d78633f5bdf2b29214ceee1de5dffd961d",
+    "components/reel_presentation/style.json": "cd319c6f9b0cef58936d255caa623db9f54cd5e069ac314b11b5090884a5a02b",
+    "config/part_details/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/working.yaml": "a771cfed81c98d6b026264385e709050c310402836edc9fc021f7f0df058d9ce",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.stl": "93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/3dpr.scad": "773a844431e3424e1bdef8117bf26c0a45c34df2379fe44b95a3934e33e848aa",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth/pieces.json": "d4e2ae070c727746ff2cc06d2fcd8374b2311e0c84796b641a5f324707a2c491",
+    "config/part_details/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/working.yaml": "b39879e381b78bc375b281c7ab6aaea78a4d2414b6398816f3e5977be7d33916",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.stl": "d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/3dpr.scad": "cf0a94a3b89ab11d5e67a9359b41f26906bfbd9465a724e4e0a7aebc8fd2d2de",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/pieces.json": "7e27b3713af0551b7f457d5053372ed243b09dbce9cb35dfdae492fa40498ed6",
+    "config/part_details/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/working.yaml": "965276c2194a3c63d03d5162f1814f499268205751d56c2bb4183cd1150800b6",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl": "f174b366cea6fbba97f7c4c576c63802e2f6fbc99821e29f946a6fcc419469fc",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.scad": "7812fdca60e6cbf307ce156b18a18118205027358441e364d5f89b4815b1442c",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/pieces.json": "c64e2f0314b671038ea02799e9f97c7527ff322ee8cd3659787361185263d5d5",
+    "config/part_details/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/working.yaml": "e4b47c5bfb5e65b8a83c6dd92525a92101c35311ceb8ede6610efbadedeaf223",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.stl": "0fda271156b3fbe1209a5bad88db40c0d444c1449c18f59b50d2843f08ba203a",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/3dpr.scad": "c1e0212948bfb7e79dd1711a20cf30450a40341a1874844940ef3a5e5f34dc06",
+    "parts/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/pieces.json": "058163226f06d41d5e0621e41bd9f34adacb71761f76e71519f9091750b5901a",
+    "config/part_details/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/working.yaml": "e1097db24af8831844092d7c1dac14d21ba09c7cd6d292893cdcabd75e29825f",
+    "parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.stl": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b",
+    "parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/3dpr.scad": "cb72c46e6f78ece4c6797f68f0cea87c4026036c0b43ef9c4c19466c1dd11f92",
+    "parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/pieces.json": "377cc3e491c5f70c34804ae20aad39d54c4ce32d9876aea26ab0dbfccaecf004",
+    "config/part_details/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/working.yaml": "e9b50a2cad14606bdb88a8315648d81740ac57419fe981b40373291ec6ef2bbd",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.stl": "afe1e3556a5ce0c2bd1e91feb75090eb980ef8c48f74ed11dd44678ec669cc25",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/3dpr.scad": "04ec38fdd5fa3bfb59777238c7d74d691efb7ebe9d6550f3b6316331dc6d5931",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/pieces.json": "24ed1e73e1ba647d01c4a15a1f2fc56628e55ead463d7d828b6e55b71c46280b",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/book_cover.png": "0d9bc627746793c7cee01bb91361e45f47a0856a98f97d5ab8956ec6603f99fe",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/part_core.png": "f02bf7696cd2f491371aea97b54adf08dff5995469a48d96074c758ad4a08358",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/part_gear.png": "5d8d5bb0059a34b7a07f4dc3686152784d2758be33cb42b6a635b99ceb5c1bec",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/part_nut.png": "c9d6d91de184dc37501a9cda16097bc25c3813a051a5f4c9af5d504cdf393712",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/part_plug.png": "09c3e7b7f8da8a5fc9c57e6c0f7e2a2ecf8b69f50b49f26d850179c8cb7f1004",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/part_screw.png": "96b045aae7fbb5fb50958ae639d65c56e2c512c11cf2b1b6179ff67271cdbcdf",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/part_socket.png": "6d937e8e12dcc5bb4caf893309f0706f83d3006a13c3a9433bb595f18a9fdef6",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/step_01.png": "3a00649ba0783fe9a36a46b574769e63e23806b9d710760de64cb1951445b026",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/step_02.png": "72d888507dccc3a429dbd68a53580f8003e013e7ac60ec69fae82258ab41bae8",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/step_03.png": "850f692e02cd7471fab2a02c3a5834e626209e4f83d821b2fff7d588fff04f7c",
+    "parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/render/raw/step_04.png": "3ea687eaf6fc7048b1d64a6836e9dfb83e494d0b777444f19085ef37278bb456"
+  },
   "style": {
     "page_mm": [
       297,
@@ -43,27 +432,79 @@
   "parts": {
     "plug": {
       "key": "plug",
-      "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2",
+      "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
       "name": "Plug end plate",
-      "quantity": 1
+      "quantity": 1,
+      "index": 1,
+      "md5_6_alpha": "3ick1r_1",
+      "short_url": "https://oom.lt/a/3ick1r_1",
+      "short_label": "oom.lt/a/3ick1r_1",
+      "links": {
+        "a": "https://oom.lt/a/3ick1r_1",
+        "bip": "https://oom.lt/bip/fly_obtain_door_meat_1",
+        "md5": "https://oom.lt/md5/59f311_1",
+        "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+      "step": 2,
+      "stl_sha256": "fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0"
     },
     "socket": {
       "key": "socket",
-      "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2",
+      "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
       "name": "Socket end plate",
-      "quantity": 1
+      "quantity": 1,
+      "index": 2,
+      "md5_6_alpha": "3ick1r_2",
+      "short_url": "https://oom.lt/a/3ick1r_2",
+      "short_label": "oom.lt/a/3ick1r_2",
+      "links": {
+        "a": "https://oom.lt/a/3ick1r_2",
+        "bip": "https://oom.lt/bip/fly_obtain_door_meat_2",
+        "md5": "https://oom.lt/md5/59f311_2",
+        "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_2"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+      "step": 3,
+      "stl_sha256": "a9500b33adfd49cf4e5d7afa9e1e35da0d1dc5ce653c0e751dc7de0094c60c7a"
     },
     "core": {
       "key": "core",
-      "id": "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth",
+      "id": "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/part_1",
       "name": "25 mm ribbon core",
-      "quantity": 1
+      "quantity": 1,
+      "index": 1,
+      "md5_6_alpha": "7fwu6a_1",
+      "short_url": "https://oom.lt/a/7fwu6a_1",
+      "short_label": "oom.lt/a/7fwu6a_1",
+      "links": {
+        "a": "https://oom.lt/a/7fwu6a_1",
+        "bip": "https://oom.lt/bip/salt_subject_mad_such_1",
+        "md5": "https://oom.lt/md5/bebafe_1",
+        "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth_1"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/part_1",
+      "step": 1,
+      "stl_sha256": "d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b"
     },
     "gear": {
       "key": "gear",
-      "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth",
-      "name": "Four-peg drive gear",
-      "quantity": 1
+      "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+      "name": "Four-peg drive",
+      "quantity": 1,
+      "index": 1,
+      "md5_6_alpha": "9dhn9b_1",
+      "short_url": "https://oom.lt/a/9dhn9b_1",
+      "short_label": "oom.lt/a/9dhn9b_1",
+      "links": {
+        "a": "https://oom.lt/a/9dhn9b_1",
+        "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+        "md5": "https://oom.lt/md5/f04395_1",
+        "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+      "step": 4,
+      "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
     },
     "nut": {
       "key": "nut",
@@ -72,7 +513,8 @@
       "quantity": 8,
       "md5_6_alpha": "3vb5b",
       "short_url": "https://oom.lt/a/3vb5b",
-      "short_label": "oom.lt/a/3vb5b"
+      "short_label": "oom.lt/a/3vb5b",
+      "identity_source": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/hardware_nut_m3"
     },
     "screw": {
       "key": "screw",
@@ -81,7 +523,8 @@
       "quantity": 8,
       "md5_6_alpha": "1qf1u",
       "short_url": "https://oom.lt/a/1qf1u",
-      "short_label": "oom.lt/a/1qf1u"
+      "short_label": "oom.lt/a/1qf1u",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
     }
   },
   "printed_keys": [
@@ -135,6 +578,9 @@
     "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
   },
   "book": {
+    "parts_title": "Parts for 25 mm",
+    "holder_url": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2",
+    "viewer_url": "https://oomlout.github.io/oomlout_oobb_part_organize_ribbon_reel_version_5/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/assembly/assembly_instructions.html",
     "cover_title": "Ribbon reel",
     "cover_subtitle": "Gridfinity 2 \u00d7 2 / 25\u2013100 mm cores",
     "logo_svg": "source_file/oomlout_logo_unshaded_original.svg",
@@ -165,27 +611,79 @@
     "printed": [
       {
         "key": "plug",
-        "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2",
+        "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
         "name": "Plug end plate",
-        "quantity": 1
+        "quantity": 1,
+        "index": 1,
+        "md5_6_alpha": "3ick1r_1",
+        "short_url": "https://oom.lt/a/3ick1r_1",
+        "short_label": "oom.lt/a/3ick1r_1",
+        "links": {
+          "a": "https://oom.lt/a/3ick1r_1",
+          "bip": "https://oom.lt/bip/fly_obtain_door_meat_1",
+          "md5": "https://oom.lt/md5/59f311_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_1",
+        "step": 2,
+        "stl_sha256": "fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0"
       },
       {
         "key": "socket",
-        "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2",
+        "id": "oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
         "name": "Socket end plate",
-        "quantity": 1
+        "quantity": 1,
+        "index": 2,
+        "md5_6_alpha": "3ick1r_2",
+        "short_url": "https://oom.lt/a/3ick1r_2",
+        "short_label": "oom.lt/a/3ick1r_2",
+        "links": {
+          "a": "https://oom.lt/a/3ick1r_2",
+          "bip": "https://oom.lt/bip/fly_obtain_door_meat_2",
+          "md5": "https://oom.lt/md5/59f311_2",
+          "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_2"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_gridfinity_end_2x2/part_2",
+        "step": 3,
+        "stl_sha256": "a9500b33adfd49cf4e5d7afa9e1e35da0d1dc5ce653c0e751dc7de0094c60c7a"
       },
       {
         "key": "core",
-        "id": "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth",
+        "id": "oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/part_1",
         "name": "25 mm ribbon core",
-        "quantity": 1
+        "quantity": 1,
+        "index": 1,
+        "md5_6_alpha": "7fwu6a_1",
+        "short_url": "https://oom.lt/a/7fwu6a_1",
+        "short_label": "oom.lt/a/7fwu6a_1",
+        "links": {
+          "a": "https://oom.lt/a/7fwu6a_1",
+          "bip": "https://oom.lt/bip/salt_subject_mad_such_1",
+          "md5": "https://oom.lt/md5/bebafe_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth_1"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth/part_1",
+        "step": 1,
+        "stl_sha256": "d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b"
       },
       {
         "key": "gear",
-        "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth",
-        "name": "Four-peg drive gear",
-        "quantity": 1
+        "id": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+        "name": "Four-peg drive",
+        "quantity": 1,
+        "index": 1,
+        "md5_6_alpha": "9dhn9b_1",
+        "short_url": "https://oom.lt/a/9dhn9b_1",
+        "short_label": "oom.lt/a/9dhn9b_1",
+        "links": {
+          "a": "https://oom.lt/a/9dhn9b_1",
+          "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+          "md5": "https://oom.lt/md5/f04395_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5/tree/main/parts/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth/part_1",
+        "step": 4,
+        "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b"
       }
     ],
     "hardware": [
@@ -196,7 +694,8 @@
         "quantity": 8,
         "md5_6_alpha": "3vb5b",
         "short_url": "https://oom.lt/a/3vb5b",
-        "short_label": "oom.lt/a/3vb5b"
+        "short_label": "oom.lt/a/3vb5b",
+        "identity_source": "https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/hardware_nut_m3"
       },
       {
         "key": "screw",
@@ -205,7 +704,8 @@
         "quantity": 8,
         "md5_6_alpha": "1qf1u",
         "short_url": "https://oom.lt/a/1qf1u",
-        "short_label": "oom.lt/a/1qf1u"
+        "short_label": "oom.lt/a/1qf1u",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
       }
     ]
   },
@@ -229,8 +729,8 @@
     },
     {
       "kind": "spacer",
-      "title": "Build notes",
-      "ruling": "lines"
+      "title": "Choose one core",
+      "ruling": "widths"
     },
     {
       "kind": "spacer",

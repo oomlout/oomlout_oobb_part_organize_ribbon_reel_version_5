@@ -1,0 +1,16 @@
+parent: oobb_part_organize_ribbon_reel_gridfinity_end_3x3
+index: 1
+role: plug
+name: Plug end plate
+folder: part_1
+step: 2
+links:
+  a: https://oom.lt/a/8mdzda_1
+  bip: https://oom.lt/bip/table_seat_enjoy_turn_1
+  md5: https://oom.lt/md5/dcf849_1
+  oomp: https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_3x3_1
+usage: Use one plug and one socket per reel. The parent STL already contains both.
+source_sha256: 5eb653dd34602195e61ac8ea887f16b6ecb1a190c73cfcb3b5c055a8de951c31
+stl_sha256: 107d7b2642021543eca759365ff50d23990f7380c5e8396c741a10a407c2955a
+scad_sha256: 07098825417ec2db5a2b31d7398ea854f3a763a28c7876491ed6b83fc8d2bab3
+preview_sha256: fb981b5f3d8c612f22abd4fadfd9591ee1c8dfb4ebedeb44c6e11c5ccfed1019

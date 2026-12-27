@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 PROJECT = Path(__file__).resolve().parents[1]
 BACKENDS = (
-    "working_oomp_populate", "working_oomp", "working_scad",
+    "working_populate", "working_oomp", "working_scad",
     "working_svg", "working_action", "working_solidcraft",
 )
 
@@ -36,6 +36,7 @@ class BuildEntryTests(unittest.TestCase):
     def test_release_only_follows_a_complete_print_build(self):
         release = Mock()
         run_entry("action_make_all.py", release=release, filter="drive_gear")
+        run_entry("action_make_all.py", release=release, part_filter="drive_gear")
         run_entry("action_make_all.py", release=release, modes=["true"])
         release.assert_not_called()
         run_entry("action_make_all.py", release=release)
@@ -96,7 +97,7 @@ class BuildEntryTests(unittest.TestCase):
             export_extras=False, export_stl=False, verify_solidcraft=True,
         )
         self.assertEqual([name for name, _ in calls], [
-            "working_oomp_populate", "working_oomp", "working_solidcraft",
+            "working_populate", "working_oomp", "working_solidcraft",
         ])
         self.assertTrue(calls[1][1]["wait_for_completion"])
         self.assertEqual(calls[-1][1], {"solidcraft_context": {**context, "export_extras": False, "export_stl": False, "verify_solidcraft": True}})
@@ -118,5 +119,5 @@ class BuildEntryTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 calls = run_entry(filename, run_solidcraft=True)
                 self.assertEqual([name for name, _ in calls], [
-                    "working_oomp_populate", "working_oomp", "working_scad",
+                    "working_populate", "working_oomp", "working_scad",
                 ])

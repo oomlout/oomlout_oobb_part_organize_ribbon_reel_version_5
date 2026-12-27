@@ -1,0 +1,21 @@
+[
+  {
+    "parent": "oobb_part_organize_ribbon_reel_core_3_diameter_100_depth",
+    "index": 1,
+    "role": "core",
+    "name": "100 mm ribbon core",
+    "folder": "part_1",
+    "step": 1,
+    "links": {
+      "a": "https://oom.lt/a/5fc1co_1",
+      "bip": "https://oom.lt/bip/mention_laugh_awesome_onion_1",
+      "md5": "https://oom.lt/md5/8b0fb0_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_100_depth_1"
+    },
+    "usage": "Choose one core width per reel. Leave room for the ribbon to turn freely.",
+    "source_sha256": "93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab",
+    "stl_sha256": "93ab5237abba1b2cfeb49a18fd50b9a398b92976232546178fc1abe46cde78ab",
+    "scad_sha256": "773a844431e3424e1bdef8117bf26c0a45c34df2379fe44b95a3934e33e848aa",
+    "preview_sha256": "f84ce9bfc75da7fd940f853c4cce73f137315220ae320bad946bcf0631360a8b"
+  }
+]

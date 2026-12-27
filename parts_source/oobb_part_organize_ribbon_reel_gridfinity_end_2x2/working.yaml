@@ -1,4 +1,9 @@
 cells: 2
+core_depths:
+- 25
+- 50
+- 75
+- 100
 oobb_details:
   cells: 2
   oobb_type: gridfinity_end
@@ -13,6 +18,15 @@ oobb_details:
   taxonomy_7: 2x2
   web: 1.0
 oobb_type: gridfinity_end
+printed_pieces:
+- index: 1
+  name: Plug end plate
+  role: plug
+  step: 2
+- index: 2
+  name: Socket end plate
+  role: socket
+  step: 3
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

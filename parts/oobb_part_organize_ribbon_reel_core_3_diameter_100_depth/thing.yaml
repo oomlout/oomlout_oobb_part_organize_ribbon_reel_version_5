@@ -11,6 +11,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: mentionlaughawesome
 bip_39_3_word_space: mention laugh awesome
 bip_39_3_word_underscore: mention_laugh_awesome
+bip_39_4_word_array:
+- mention
+- laugh
+- awesome
+- onion
+bip_39_4_word_no_space: mentionlaughawesomeonion
+bip_39_4_word_space: mention laugh awesome onion
+bip_39_4_word_underscore: mention_laugh_awesome_onion
 bip_39_full_array:
 - mention
 - laugh
@@ -64,8 +72,9 @@ md5_10_upper: 8B0FB0424D
 md5_5: 8b0fb
 md5_5_upper: 8B0FB
 md5_6: 8b0fb0
-md5_6_alpha: 5fc1c
-md5_6_alpha_upper: 5FC1C
+md5_6_alpha: 5fc1co
+md5_6_alpha_legacy: 5fc1c
+md5_6_alpha_upper: 5FC1CO
 md5_6_upper: 8B0FB0
 name: Oobb Part Organize Ribbon Reel Core 3 Diameter 100 Depth
 name_no_class: Oobb Part Organize Ribbon Reel Core 3 Diameter 100 Depth
@@ -119,6 +128,11 @@ oomlout_ai_roboclick_1:
         taxonomy_7: 3_diameter
         taxonomy_8: 100_depth
       oobb_type: core
+      printed_pieces:
+      - index: 1
+        name: 100 mm ribbon core
+        role: core
+        step: 1
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -143,6 +157,11 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.svg
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_100_depth
+printed_pieces:
+- index: 1
+  name: 100 mm ribbon core
+  role: core
+  step: 1
 project_name: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5
 taxonomy_1: oobb
 taxonomy_10: ''
@@ -285,6 +304,14 @@ thing:
   bip_39_3_word_no_space: mentionlaughawesome
   bip_39_3_word_space: mention laugh awesome
   bip_39_3_word_underscore: mention_laugh_awesome
+  bip_39_4_word_array:
+  - mention
+  - laugh
+  - awesome
+  - onion
+  bip_39_4_word_no_space: mentionlaughawesomeonion
+  bip_39_4_word_space: mention laugh awesome onion
+  bip_39_4_word_underscore: mention_laugh_awesome_onion
   bip_39_full_array:
   - mention
   - laugh
@@ -5135,8 +5162,9 @@ thing:
   md5_5: 8b0fb
   md5_5_upper: 8B0FB
   md5_6: 8b0fb0
-  md5_6_alpha: 5fc1c
-  md5_6_alpha_upper: 5FC1C
+  md5_6_alpha: 5fc1co
+  md5_6_alpha_legacy: 5fc1c
+  md5_6_alpha_upper: 5FC1CO
   md5_6_upper: 8B0FB0
   name: Oobb Part Organize Ribbon Reel Core 3 Diameter 100 Depth
   name_no_class: Oobb Part Organize Ribbon Reel Core 3 Diameter 100 Depth
@@ -5192,6 +5220,11 @@ thing:
           taxonomy_7: 3_diameter
           taxonomy_8: 100_depth
         oobb_type: core
+        printed_pieces:
+        - index: 1
+          name: 100 mm ribbon core
+          role: core
+          step: 1
         taxonomy_1: oobb
         taxonomy_10: ''
         taxonomy_11: ''
@@ -5217,6 +5250,11 @@ thing:
     retries_until_complete: 0
   oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_100_depth
   part_number: ''
+  printed_pieces:
+  - index: 1
+    name: 100 mm ribbon core
+    role: core
+    step: 1
   short_name: ''
   size: default_core
   taxonomy_1: oobb

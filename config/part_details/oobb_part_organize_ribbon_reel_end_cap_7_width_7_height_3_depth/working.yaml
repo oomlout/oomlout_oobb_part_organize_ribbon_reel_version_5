@@ -1,0 +1,20 @@
+id: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+parameters:
+  depth: 3
+  height: 7
+  oobb_type: end_cap
+  width: 7
+printed_pieces:
+- index: 1
+  role: plug
+  name: First OOBB cap
+  step: 2
+- index: 2
+  role: socket
+  name: Second OOBB cap
+  step: 3
+core_depths:
+- 25
+- 50
+- 75
+- 100

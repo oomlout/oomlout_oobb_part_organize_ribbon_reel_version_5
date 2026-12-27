@@ -11,6 +11,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: saltsubjectmad
 bip_39_3_word_space: salt subject mad
 bip_39_3_word_underscore: salt_subject_mad
+bip_39_4_word_array:
+- salt
+- subject
+- mad
+- such
+bip_39_4_word_no_space: saltsubjectmadsuch
+bip_39_4_word_space: salt subject mad such
+bip_39_4_word_underscore: salt_subject_mad_such
 bip_39_full_array:
 - salt
 - subject
@@ -64,8 +72,9 @@ md5_10_upper: BEBAFE16EC
 md5_5: bebaf
 md5_5_upper: BEBAF
 md5_6: bebafe
-md5_6_alpha: 7fwu6
-md5_6_alpha_upper: 7FWU6
+md5_6_alpha: 7fwu6a
+md5_6_alpha_legacy: 7fwu6
+md5_6_alpha_upper: 7FWU6A
 md5_6_upper: BEBAFE
 name: Oobb Part Organize Ribbon Reel Core 3 Diameter 25 Depth
 name_no_class: Oobb Part Organize Ribbon Reel Core 3 Diameter 25 Depth
@@ -119,6 +128,11 @@ oomlout_ai_roboclick_1:
         taxonomy_7: 3_diameter
         taxonomy_8: 25_depth
       oobb_type: core
+      printed_pieces:
+      - index: 1
+        name: 25 mm ribbon core
+        role: core
+        step: 1
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -143,6 +157,11 @@ oomlout_ai_roboclick_1:
   file_test: label_oomp.svg
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
+printed_pieces:
+- index: 1
+  name: 25 mm ribbon core
+  role: core
+  step: 1
 project_name: C:\gh\oomlout_oobb_part_organize_ribbon_reel_version_5
 taxonomy_1: oobb
 taxonomy_10: ''

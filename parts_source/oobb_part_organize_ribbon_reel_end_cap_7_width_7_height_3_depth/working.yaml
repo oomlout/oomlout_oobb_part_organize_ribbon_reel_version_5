@@ -1,3 +1,8 @@
+core_depths:
+- 25
+- 50
+- 75
+- 100
 depth: 3
 height: 7
 oobb_details:
@@ -17,6 +22,15 @@ oobb_details:
   taxonomy_9: 3_depth
   width: 7
 oobb_type: end_cap
+printed_pieces:
+- index: 1
+  name: First OOBB cap
+  role: plug
+  step: 2
+- index: 2
+  name: Second OOBB cap
+  role: socket
+  step: 3
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

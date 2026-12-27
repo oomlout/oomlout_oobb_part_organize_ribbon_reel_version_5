@@ -1,0 +1,7 @@
+# 75 mm ribbon core
+
+Edit the [definition](../../config/part_details/oobb_part_organize_ribbon_reel_core_3_diameter_75_depth/working.yaml). Keep the piece numbers stable.
+
+Compare [materialised data](working.yaml), [individual prints](pieces.json) and the [plate manifest](plates.yaml).
+
+See the [rebuild commands](../../README_AI.md).

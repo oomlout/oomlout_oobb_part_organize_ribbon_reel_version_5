@@ -1,0 +1,13 @@
+id: oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth
+parameters:
+  depth: 6
+  height: 3
+  oobb_type: drive_gear
+  shaft_diameter: 15
+  shaft_length: 30
+  width: 3
+printed_pieces:
+- index: 1
+  role: gear
+  name: Four-peg drive
+  step: 4

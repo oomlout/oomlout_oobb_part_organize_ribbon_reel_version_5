@@ -1,0 +1,19 @@
+id: oobb_part_organize_ribbon_reel_gridfinity_end_3x3
+parameters:
+  cells: 3
+  oobb_type: gridfinity_end
+  web: 1.0
+printed_pieces:
+- index: 1
+  role: plug
+  name: Plug end plate
+  step: 2
+- index: 2
+  role: socket
+  name: Socket end plate
+  step: 3
+core_depths:
+- 25
+- 50
+- 75
+- 100

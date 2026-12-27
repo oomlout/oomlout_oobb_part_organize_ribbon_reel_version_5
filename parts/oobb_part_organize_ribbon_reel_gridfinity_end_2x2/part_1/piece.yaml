@@ -1,0 +1,16 @@
+parent: oobb_part_organize_ribbon_reel_gridfinity_end_2x2
+index: 1
+role: plug
+name: Plug end plate
+folder: part_1
+step: 2
+links:
+  a: https://oom.lt/a/3ick1r_1
+  bip: https://oom.lt/bip/fly_obtain_door_meat_1
+  md5: https://oom.lt/md5/59f311_1
+  oomp: https://oom.lt/oomp/oobb_part_organize_ribbon_reel_gridfinity_end_2x2_1
+usage: Use one plug and one socket per reel. The parent STL already contains both.
+source_sha256: afe1e3556a5ce0c2bd1e91feb75090eb980ef8c48f74ed11dd44678ec669cc25
+stl_sha256: fa41b1aa33b38dd10299cb6ed96f8bd5ade5d5b22bd7a6bf8db282723fa3a7d0
+scad_sha256: 028ee83f88196394399af6debcbe09a1ed3b4920ee031ef2a30286bbda95cd3c
+preview_sha256: 09c3e7b7f8da8a5fc9c57e6c0f7e2a2ecf8b69f50b49f26d850179c8cb7f1004

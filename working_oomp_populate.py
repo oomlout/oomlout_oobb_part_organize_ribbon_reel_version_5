@@ -4,15 +4,10 @@ from oomp_populate_helper import build_oomp_id, write_extras
 
 
 def main(**kwargs):
-    options = [
-        {"oobb_type": "core", "diameter": 3, "depth": depth}
-        for depth in [25,50,75,100]
-    ]
-    options.append({"oobb_type": "end_cap", "width": 7, "height": 7, "depth": 3})
-    options.append({"oobb_type": "drive_gear", "width": 3, "height": 3, "depth": 6, "shaft_diameter": 15, "shaft_length": 30})
-    from working_gridfinity import definitions
-    options.extend(definitions())
-    for option in options:
+    from working_populate import definitions
+    options = []
+    for record in definitions(**kwargs):
+        option = dict(record["parameters"])
         if option["oobb_type"] == "end_cap" and option["width"] != option["height"]:
             raise ValueError("End caps must be square")
         taxonomy = ["oobb", "part", "organize", "ribbon", "reel", option["oobb_type"]]
@@ -26,6 +21,13 @@ def main(**kwargs):
             option[f"taxonomy_{index}"] = value
         option["oobb_details"] = copy.deepcopy(option)
         option["oobb_details"].update(run_scad=True, run_solidcraft=False)
+
+        if build_oomp_id(option) != record["id"]:
+            raise ValueError(f"Parameters no longer match {record['id']}")
+        option["printed_pieces"] = record["printed_pieces"]
+        if "core_depths" in record:
+            option["core_depths"] = record["core_depths"]
+        options.append(option)
 
     import working_oomp_populate_extra_detail
     working_oomp_populate_extra_detail.main(extras=options)

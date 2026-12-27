@@ -23,10 +23,13 @@ def main(**kwargs):
 
     import working
     working.run(**kwargs)
-    if not kwargs.get("filter") and "3dpr" in kwargs.get("modes", ["3dpr"]):
+    if not (kwargs.get("filter") or kwargs.get("part_filter")) and "3dpr" in kwargs.get("modes", ["3dpr"]):
         import working_reel_release
         working_reel_release.main()
 
 if __name__ == '__main__':
-    kwargs = {}
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-solidcraft", action="store_true")
+    kwargs = {"run_solidcraft": False} if parser.parse_args().no_solidcraft else {}
     main(**kwargs)

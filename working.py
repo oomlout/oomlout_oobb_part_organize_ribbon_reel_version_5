@@ -36,6 +36,8 @@ def run(**kwargs):
 
 
     kwargs_2 = copy.deepcopy(kwargs)
+    if kwargs_2.get("part_filter") and not kwargs_2.get("filter"):
+        kwargs_2["filter"] = kwargs_2["part_filter"]
     #pop run and generate variables from kwargs
     pop_values = ["run_oomp_populate", "run_oomp", "run_scad", "run_action", "generate_stl", "run_svg", "run_solidcraft", "solidcraft_context"]
     for key in pop_values:
@@ -43,8 +45,8 @@ def run(**kwargs):
 
 
     if kwargs.get("run_oomp_populate", False):
-        import working_oomp_populate
-        working_oomp_populate.main(**kwargs_2)
+        import working_populate
+        working_populate.main(**kwargs_2)
 
     if kwargs.get("run_oomp", False):
         import working_oomp

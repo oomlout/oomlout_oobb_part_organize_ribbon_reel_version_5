@@ -23,7 +23,8 @@ def create_generic(**kwargs):
         print(f"      directory {directory_source} does not exist, creating it")
         #create it
         os.makedirs(directory_source)
-    directories = os.listdir(directory_source)
+    from working_populate import definitions
+    directories = [entry["id"] for entry in definitions(**kwargs)]
     for directory  in directories:
         directory_full = f"{directory_source}/{directory}"
         filenames = os.listdir(f"{directory_full}")

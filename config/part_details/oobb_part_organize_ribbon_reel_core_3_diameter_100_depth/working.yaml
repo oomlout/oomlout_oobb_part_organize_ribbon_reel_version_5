@@ -1,0 +1,10 @@
+id: oobb_part_organize_ribbon_reel_core_3_diameter_100_depth
+parameters:
+  depth: 100
+  diameter: 3
+  oobb_type: core
+printed_pieces:
+- index: 1
+  role: core
+  name: 100 mm ribbon core
+  step: 1

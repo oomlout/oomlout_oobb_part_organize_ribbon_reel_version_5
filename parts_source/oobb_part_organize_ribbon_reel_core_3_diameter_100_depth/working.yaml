@@ -15,6 +15,11 @@ oobb_details:
   taxonomy_7: 3_diameter
   taxonomy_8: 100_depth
 oobb_type: core
+printed_pieces:
+- index: 1
+  name: 100 mm ribbon core
+  role: core
+  step: 1
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''

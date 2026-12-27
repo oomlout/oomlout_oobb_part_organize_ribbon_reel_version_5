@@ -67,6 +67,7 @@ def publish(**kwargs):
     margin, gutter = style["margin_mm"]*mm, style["gutter_mm"]*mm
     per_page = style["columns"]*style["rows"]
     plan = page_plan(step_count=len(data["steps"]), steps_per_page=per_page, signature_pages=book["signature_pages"], summary_step=book["summary_step"])
+    plan[5] = dict(kind="spacer", title="Choose one core", ruling="widths")
     book["viewer_start"] = "page-01"
     groups = inventory_groups(data=data)
     data["summary_inventory"] = groups
@@ -144,7 +145,7 @@ def publish(**kwargs):
         pdf.setFont(mono_bold, style["font_code_pt"])
         pdf.drawString(start_code, baseline, part["md5_6_alpha"])
         end = start_code+pdfmetrics.stringWidth(part["md5_6_alpha"], mono_bold, style["font_code_pt"])
-        pdf.linkURL(part["short_url"], (x, baseline-1, end, baseline+style["font_code_pt"]), relative=0, thickness=0)
+        pdf.linkURL(part["identity_source"], (x, baseline-1, end, baseline+style["font_code_pt"]), relative=0, thickness=0)
 
     def panel(index, slot):
         step = data["steps"][index]
@@ -216,6 +217,25 @@ def publish(**kwargs):
             picture(book["summary_view"], 29*mm, 16*mm, page_w-58*mm, page_h-40*mm)
         elif kind == "parts":
             draw_parts_page(pdf, data=data, raw=kwargs.get("raw", output / "render/raw"))
+        elif kind == "spacer" and page["ruling"] == "widths":
+            text(page["title"], 23*mm, 185*mm, 240*mm, 16*mm, 22, medium)
+            text("Open the family 3MF and print one plate. Each plate includes two ends, one core and one drive.",
+                 23*mm, 165*mm, 248*mm, 10*mm, 11)
+            text("The parts list and drawings show plate 1. For a different width, substitute only the core.",
+                 23*mm, 156*mm, 248*mm, 10*mm, 11)
+            for kit in data["kits"]:
+                item = kit["prints"]["core"]
+                y = (139-21*(kit["plate"]-1))*mm
+                border(23*mm, y-17*mm, 251*mm, 17*mm, main=False)
+                text(f"Plate {kit['plate']}", 29*mm, y-6*mm, 45*mm, 9*mm, 12, mono)
+                text(item["name"], 81*mm, y-6*mm, 105*mm, 9*mm, 12, medium)
+                text(item["short_label"], 201*mm, y-6*mm, 70*mm, 9*mm, 11, mono)
+                pdf.linkURL(item["identity_source"], (23*mm,y-17*mm,274*mm,y), thickness=0)
+            text("Select a row to open the individual core. Allow clearance between the ribbon edges and the ends.",
+                 23*mm, 49*mm, 250*mm, 10*mm, 10)
+            text("Download the four-plate 3MF", 23*mm, 33*mm, 170*mm, 12*mm, 12, medium)
+            pdf.linkURL(book["holder_url"].replace("/tree/", "/raw/")+"/working.3mf",
+                        (23*mm,25*mm,106*mm,34*mm), thickness=0)
         elif kind == "spacer":
             draw_workshop_page(pdf, data=data, page=page)
         elif kind == "back":

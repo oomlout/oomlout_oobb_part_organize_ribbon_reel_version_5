@@ -1,0 +1,21 @@
+[
+  {
+    "parent": "oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth",
+    "index": 1,
+    "role": "gear",
+    "name": "Four-peg drive",
+    "folder": "part_1",
+    "step": 4,
+    "links": {
+      "a": "https://oom.lt/a/9dhn9b_1",
+      "bip": "https://oom.lt/bip/utility_bronze_excite_tuna_1",
+      "md5": "https://oom.lt/md5/f04395_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_organize_ribbon_reel_drive_gear_3_width_3_height_6_depth_1"
+    },
+    "usage": "Use one removable drive per reel.",
+    "source_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b",
+    "stl_sha256": "0f2393bc12da660d24ccf8b35c8d9f035e77c918fc1565b317d926e05f085c8b",
+    "scad_sha256": "cb72c46e6f78ece4c6797f68f0cea87c4026036c0b43ef9c4c19466c1dd11f92",
+    "preview_sha256": "99e2acc111bff79bfa2bd3e5b8e65646e41e13839348c600d3891b7e1230f80a"
+  }
+]

@@ -263,6 +263,8 @@ Boolean cut through an already perforated model.
 
 ## Ribbon reel release
 
+Start with the [editable part definitions](config/part_details/) and [release checks](README_AI.md). Use `python working_reel_release.py --guides-only` for instructions when production geometry and printer projects are unchanged. Run `python action_make_all.py --no-solidcraft` for the full OpenSCAD route without native exports.
+
 Run `python action_make_all.py` in this checkout for the complete catalogue. Population and OOMP materialization precede the OpenSCAD production exports. The full, unfiltered 3dpr build then checks the exported meshes, creates the fit stages, renders the catalogue, rebuilds the assembly guides and navigation, and packages and slices all twelve complete reel configurations. Filtered builds leave the complete profiles alone. The reel catalogue uses the project's existing OpenSCAD route.
 
 The release uses Python 3.12, the OOBB and OOMP libraries used above, OpenSCAD, Blender, Bambu Studio, PyYAML, NumPy, trimesh, manifold3d, Pillow, ReportLab, svglib and PyMuPDF. For studio sheets keep the `oomlout_oobb_version_5` checkout beside this project. Blender and OpenSCAD must be on PATH. Set `BAMBU_STUDIO` to the executable path when using a custom installation.

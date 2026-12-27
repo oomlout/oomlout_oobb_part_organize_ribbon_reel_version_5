@@ -1,0 +1,16 @@
+parent: oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth
+index: 2
+role: socket
+name: Second OOBB cap
+folder: part_2
+step: 3
+links:
+  a: https://oom.lt/a/fxn9xy_2
+  bip: https://oom.lt/bip/area_scheme_gravity_ensure_2
+  md5: https://oom.lt/md5/0b5815_2
+  oomp: https://oom.lt/oomp/oobb_part_organize_ribbon_reel_end_cap_7_width_7_height_3_depth_2
+usage: Print two identical caps per reel. This file contains one cap.
+source_sha256: 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+stl_sha256: 68fd44fb99aa448df08161aea72f6541803565f584eaec67a4271ea262aa6381
+scad_sha256: 632152c013f4bf559f5810be07e93842ffe6324d3812fe5e7be50a3db5f583a3
+preview_sha256: b4b676d1681314904bda014c864390b4aed8646069d7e36b52ff19d330194884

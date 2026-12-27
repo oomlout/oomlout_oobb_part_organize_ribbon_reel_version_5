@@ -1,0 +1,16 @@
+parent: oobb_part_organize_ribbon_reel_core_3_diameter_25_depth
+index: 1
+role: core
+name: 25 mm ribbon core
+folder: part_1
+step: 1
+links:
+  a: https://oom.lt/a/7fwu6a_1
+  bip: https://oom.lt/bip/salt_subject_mad_such_1
+  md5: https://oom.lt/md5/bebafe_1
+  oomp: https://oom.lt/oomp/oobb_part_organize_ribbon_reel_core_3_diameter_25_depth_1
+usage: Choose one core width per reel. Leave room for the ribbon to turn freely.
+source_sha256: d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b
+stl_sha256: d05a9ad6696727db780046d45f972ac6b4859765a5d9c1bedc8c94134f9a939b
+scad_sha256: cf0a94a3b89ab11d5e67a9359b41f26906bfbd9465a724e4e0a7aebc8fd2d2de
+preview_sha256: 6fdb23297d0ea18232fa303ffe522654e8c3ea7fde8bd1333cb5818137d29cda

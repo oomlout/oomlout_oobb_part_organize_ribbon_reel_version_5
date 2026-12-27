@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from PIL import Image, ImageDraw
+import working_pieces
 import trimesh
 
 from working_gridfinity import BASE, CAP, DEPTHS, GEAR, ROOT, STEPS, core, mesh_path, parts_for, plate, plate_meshes, HEAD_PLANE, GEAR_FACE, STACK_SPACING, GEAR_THICKNESS
@@ -17,7 +18,7 @@ from reel_presentation import assembly_booklet, assembly_viewer
 
 TOOLS = ROOT / "components/reel_presentation"
 CACHE = ROOT / "build/reel_presentation"
-URL = "https://github.com/oomlout/oomlout_oobb_part_organize_ribbon_reel_version_5"
+URL = working_pieces.URL
 NOTICE = "AI-generated CAD images and instructions. Errors possible."
 LABELS = {CAP:"OOBB end cap", GEAR:"Four-peg drive gear"}
 for d in DEPTHS:
@@ -153,22 +154,22 @@ def render():
 
 def book(n):
     folder = version_folder(n)/"assembly"
+    choices = working_pieces.kits(size=n)
     ids = parts_for(n,25)
-    parts = {}
-    for key,identifier in zip(("plug","socket","core","gear"),ids):
-        parts[key] = dict(key=key,id=identifier,name=LABELS[identifier],quantity=1)
-    if n:
-        parts["plug"]["name"] = "Plug end plate"
-        parts["socket"]["name"] = "Socket end plate"
-    else:
-        parts["plug"]["name"] = "First OOBB cap"
-        parts["socket"]["name"] = "Second OOBB cap"
+    parts = dict(choices[0]["prints"])
     for key,(name,identifier,code) in HARDWARE.items():
-        parts[key]=dict(key=key,id=identifier,name=name,quantity=8,md5_6_alpha=code,
-                        short_url="https://oom.lt/a/"+code,short_label="oom.lt/a/"+code)
-    groups = [dict(core=1,nut=8),dict(plug=1,screw=4),dict(socket=1,screw=4),dict(gear=1)]
-    steps = [dict(key=f"step_{i:02d}",title=action,action=action,loose_parts=group)
-             for i,(group,action) in enumerate(zip(groups,STEPS),1)]
+        repo = "oomp_hardware_screw_version_5" if key == "screw" else "oomlout_oomp_version_1_messy"
+        parts[key] = dict(key=key, id=identifier, name=name, quantity=8, md5_6_alpha=code,
+                          short_url="https://oom.lt/a/"+code, short_label="oom.lt/a/"+code,
+                          identity_source=f"https://github.com/oomlout/{repo}/tree/main/parts/{identifier}")
+    groups = []
+    groups.append(dict(core=1, nut=8))
+    groups.append(dict(plug=1, screw=4))
+    groups.append(dict(socket=1, screw=4))
+    groups.append(dict(gear=1))
+    steps = []
+    for i,(group,action) in enumerate(zip(groups,STEPS,strict=True),1):
+        steps.append(dict(key=f"step_{i:02d}", title=action, action=action, loose_parts=group))
     for key,item in parts.items():
         assert sum(group.get(key,0) for group in groups)==item["quantity"]
     details = ["The illustrations show the 25 mm core. The same assembly order applies to 50, 75 and 100 mm cores.",
@@ -176,19 +177,44 @@ def book(n):
     if n:
         details.insert(2,"Align the four M3 mounting holes before tightening. Turn the core end for end if needed. The ribbon slit opens through the full socket lip. The 45 mm central square clears the drive.")
         details.insert(1,f"{n*42-.5:g} mm square, on the 42 mm Gridfinity pitch. Print the paired file once. Lift the drive off the mating faces and stack plug-side down. The 1 mm web has a 5 mm diamond lead-in at the ribbon slit.")
-    data = dict(style=json.loads((TOOLS/"style.json").read_text()),parts=parts,
+    else:
+        details.insert(1,"Print the original cap twice. Both copies are identical. Use one at each end with the countersinks facing out.")
+    relative = folder.relative_to(ROOT).as_posix()
+    hosted = f"https://oomlout.github.io/{URL.rsplit('/', 1)[1]}/{relative}/assembly_instructions.html"
+    files = ["working_populate.py", "working_oomp_populate.py", "working_pieces.py", "working_printed_pieces.py",
+             "working_gridfinity.py", "working_reel_presentation.py", "working_reel_release.py", "working_project_summary.py",
+             "oomp_labels.py", "bip_39_wordlist.txt", "source_file/reel_hardware.scad",
+             "source_file/oomlout_logo_unshaded_original.svg"]
+    if n:
+        files.append("source_file/gridfinity_end.scad")
+    for path in sorted(TOOLS.glob("*")):
+        if path.suffix in (".py", ".html", ".json"):
+            files.append(path.relative_to(ROOT).as_posix())
+    for identity in sorted(set(ids) | {core(d) for d in DEPTHS}):
+        files.append(f"config/part_details/{identity}/working.yaml")
+        for name in ("3dpr.stl", "3dpr.scad", "pieces.json"):
+            files.append(f"parts/{identity}/{name}")
+    files.extend(path.relative_to(ROOT).as_posix() for path in sorted((folder/"render/raw").glob("*.png")))
+    data = dict(kits=choices, source_hashes={name: working_pieces.source_hash(ROOT/name) for name in files},
+                style=json.loads((TOOLS/"style.json").read_text()),parts=parts,
                 printed_keys=list(parts)[:4], configuration_title=family(n)+" ribbon reel",steps=steps,
-                physical_item_count=20,source_sha256={i:hashlib.sha256(mesh_path(i).read_bytes()).hexdigest() for i in ids},
-                book=dict(cover_title="Ribbon reel",cover_subtitle=family(n)+" / 25–100 mm cores",
+                physical_item_count=sum(item["quantity"] for item in parts.values()),
+                source_sha256={i:hashlib.sha256(mesh_path(i).read_bytes()).hexdigest() for i in ids},
+                book=dict(parts_title="Parts for 25 mm", holder_url=URL+"/tree/main/parts/"+folder.parent.name,
+                    viewer_url=hosted, cover_title="Ribbon reel",cover_subtitle=family(n)+" / 25–100 mm cores",
                     logo_svg="source_file/oomlout_logo_unshaded_original.svg",logo_symbol_subpaths=3,
                     project_url=URL,project_name=family(n)+" ribbon reel",details_title="Assembly and fit",
                     details=details,summary_title="Printed parts",hardware_title="Hardware",summary_step=True,
                     summary_view="book_cover",signature_pages=4,viewer_layout="a4-landscape-four-step",viewer_start="page-01"))
-    with (folder/"parts.csv").open("w",encoding="utf-8",newline="") as file:
-        writer=csv.writer(file)
-        writer.writerow(["part","quantity","identity","hardware_url"])
-        for item in parts.values():
-            writer.writerow([item["name"],item["quantity"],item["id"],item.get("short_url","")])
+    for filename, kits in (("parts.csv", choices[:1]), ("kits.csv", choices)):
+        with (folder/filename).open("w",encoding="utf-8-sig",newline="") as file:
+            writer = csv.writer(file, lineterminator="\n")
+            writer.writerow(["part","quantity","identity","hardware_url","core_mm","plate","steps","direct_url","code"])
+            for kit in kits:
+                for key, item in {**kit["prints"],"nut":parts["nut"],"screw":parts["screw"]}.items():
+                    used = ",".join(str(i) for i,g in enumerate(groups,1) if key in g)
+                    writer.writerow([item["name"],item["quantity"],item["id"],item["short_url"] if key in HARDWARE else "",
+                                     kit["depth_mm"],kit["plate"],used,item["identity_source"],item["md5_6_alpha"]])
     assembly_booklet.publish(output=folder,data=data)
     assembly_booklet.review_outputs(output=folder,data=data)
     assembly_viewer.publish(output=folder,data=data)
@@ -218,6 +244,7 @@ def listing_cover():
 
 def main():
     render()
+    working_pieces.main()
     for n in (0,2,3):
         book(n)
     listing_cover()

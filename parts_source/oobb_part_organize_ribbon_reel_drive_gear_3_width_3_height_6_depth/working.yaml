@@ -19,6 +19,11 @@ oobb_details:
   taxonomy_9: 6_depth
   width: 3
 oobb_type: drive_gear
+printed_pieces:
+- index: 1
+  name: Four-peg drive
+  role: gear
+  step: 4
 shaft_diameter: 15
 shaft_length: 30
 taxonomy_1: oobb

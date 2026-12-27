@@ -56,7 +56,12 @@ def plate_meshes(n):
 
 
 def definitions():
-    return [{"oobb_type": "gridfinity_end", "cells": n, "web": WEB} for n in (2, 3)]
+    from working_populate import definitions as records
+    options = []
+    for record in records():
+        if record["parameters"]["oobb_type"] == "gridfinity_end":
+            options.append(record["parameters"])
+    return options
 
 
 def parts_for(n, depth):

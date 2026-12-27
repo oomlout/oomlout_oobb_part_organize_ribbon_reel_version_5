@@ -33,3 +33,5 @@ if __name__ == '__main__':
     parser.add_argument("--no-solidcraft", action="store_true")
     kwargs = {"run_solidcraft": False} if parser.parse_args().no_solidcraft else {}
     main(**kwargs)
+    import working_showcase
+    working_showcase.main(render=True)

@@ -1,6 +1,20 @@
 <!-- reel-catalogue:start -->
 # OOBB ribbon reels
 
+<!-- workshop:start -->
+Select a core by ribbon width, then choose the end pieces that fit your storage system.
+
+[Example design](parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/) · [Print project](parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/working.3mf) · [Print layout](parts/oobb_part_organize_ribbon_reel_core_3_diameter_50_depth/3dpr.stl) · [Browse sizes](navigation_oobb/)
+
+[![a ribbon reel on the bench](showcase/in-use.jpg)](showcase/workshop.blend)
+
+*Two perforated end caps hold a roll on a 50 mm winding core. The striped ribbon shows the winding direction.* [Open the Blender scene](showcase/workshop.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — Measure the widest point of the roll. The example core is 44 mm across and leaves 50 mm between the ends.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 Print a reel for ribbon up to 25, 50, 75 or 100 mm wide. The original end plates use the OOBB hole grid. The two Gridfinity versions sit in a baseplate and let one reel stack on another. All three use the same winding cores and removable four-peg drive.
 
 Based on [oomlout’s OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) and [Zack Freedman’s Gridfinity](https://www.youtube.com/watch?v=ra_9zU-mnl8), using [willtree8’s dimension reference](https://gridfinity.xyz/specification/).
